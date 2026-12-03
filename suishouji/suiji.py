@@ -29,7 +29,7 @@ import json
 import shutil
 from datetime import datetime, timezone, timedelta
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 APP = "Suiji"
 BJ = timezone(timedelta(hours=8))   # 时间戳用北京时间；需要本地时间可改成 None
 FROZEN = getattr(sys, "frozen", False)
@@ -114,6 +114,7 @@ def _dirs():
 
 
 IMG_EXT = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp")
+MEDIA_EXT = (".heic", ".heif", ".mp4", ".mov", ".m4v", ".avi", ".mkv", ".webm")   # 和图片一起算「图片视频」
 
 
 # ---------------- 存文字 ----------------
@@ -189,11 +190,21 @@ def store_attachments(items, dt):
     if not items:
         return []
     NOTE_DIR, _, INPUT_DIR = _dirs()
-    folder = os.path.join(INPUT_DIR, dt.strftime("%Y-%m"))
-    os.makedirs(folder, exist_ok=True)
+    # 可选：config.json 里写 media_dir（图片视频另放，比如素材收件箱，交给别的整理工具）、
+    # files_dir（其他文件另放）。没写就和以前一样放 <保存文件夹>/input/年-月/
+    cfg = load_cfg()
+    month = dt.strftime("%Y-%m")
     stamp = dt.strftime("%Y-%m-%d_%H%M%S")
     links = []
     for kind, src in items:
+        is_media = kind == "png" or (os.path.isfile(src) and src.lower().endswith(IMG_EXT + MEDIA_EXT))
+        if is_media and cfg.get("media_dir"):
+            folder = os.path.join(cfg["media_dir"], "随手记_" + month)
+        elif not is_media and cfg.get("files_dir"):
+            folder = os.path.join(cfg["files_dir"], month)
+        else:
+            folder = os.path.join(INPUT_DIR, month)
+        os.makedirs(folder, exist_ok=True)
         if kind == "png":
             name = stamp + "_截图.png"
             dst = _unique(os.path.join(folder, name))
@@ -356,14 +367,29 @@ def popup():
     root = tk.Tk()
     root.title("随手记")
     root.attributes("-topmost", True)
-    w, h = 620, 240
+    root.configure(bg=UI["bg"])
+    w, h = 640, 330
     root.geometry("%dx%d+%d+%d" % (w, h, (root.winfo_screenwidth() - w) // 2,
                                     (root.winfo_screenheight() - h) // 3))
-    tk.Label(root, text="Enter 保存 · Shift+Enter 换行 · Esc 取消 · Ctrl+V 可粘截图/文件 · 文件可直接拖进来",
-             fg="#666").pack(anchor="w", padx=10, pady=(8, 2))
-    bar = tk.Frame(root)
-    bar.pack(side="bottom", fill="x", padx=10, pady=(2, 8))
-    where = tk.Label(bar, text="", fg="#888", anchor="w")
+    imgs = rabbit_images(tk)
+    if imgs.get("idle_s"):
+        try:
+            root.iconphoto(True, imgs["idle_s"])
+        except Exception:
+            pass
+    head = tk.Frame(root, bg=UI["bg"])
+    head.pack(fill="x", padx=16, pady=(12, 6))
+    face = tk.Label(head, image=imgs.get("idle"), bg=UI["bg"])
+    if imgs:
+        face.pack(side="left", padx=(0, 10))
+    tt = tk.Frame(head, bg=UI["bg"])
+    tt.pack(side="left", fill="x", expand=True)
+    tk.Label(tt, text="随手记", font=(UI["font"], 17, "bold"), fg=UI["text"], bg=UI["bg"]).pack(anchor="w")
+    tk.Label(tt, text="想到就存 · Enter 保存 · Shift+Enter 换行 · Esc 取消 · Ctrl+V 粘截图/文件 · 文件可直接拖进来",
+             font=(UI["font"], 9), fg=UI["muted"], bg=UI["bg"]).pack(anchor="w", pady=(2, 0))
+    bar = tk.Frame(root, bg=UI["bg"])
+    bar.pack(side="bottom", fill="x", padx=16, pady=(4, 12))
+    where = tk.Label(bar, text="", font=(UI["font"], 9), fg=UI["muted"], bg=UI["bg"], anchor="w")
 
     def show_where():
         where.config(text="保存到：" + (note_dir() or "（未选择）"))
@@ -375,19 +401,23 @@ def popup():
         root.lift()
         box.focus_force()
 
-    tk.Button(bar, text="📁 改保存位置", command=change_folder, relief="groove",
-              padx=6, cursor="hand2").pack(side="right")
+    ui_button(tk, bar, "保存", lambda: save(), primary=True).pack(side="right")
+    ui_button(tk, bar, "📁 改保存位置", change_folder).pack(side="right", padx=(0, 8))
     where.pack(side="left", fill="x", expand=True)
     show_where()
-    info = tk.Label(root, text="", fg="#2a7", anchor="w", justify="left", wraplength=560)
-    info.pack(side="bottom", fill="x", padx=10, pady=(2, 0))
-    box = tk.Text(root, height=3, font=("Microsoft YaHei", 12), wrap="word")
-    box.pack(fill="both", expand=True, padx=10)
+    info = tk.Label(root, text="", font=(UI["font"], 10), fg=UI["ok"], bg=UI["bg"], anchor="w", justify="left", wraplength=600)
+    info.pack(side="bottom", fill="x", padx=16, pady=(4, 0))
+    box = tk.Text(root, height=3, font=(UI["font"], 12), wrap="word", bg=UI["card"], fg=UI["text"],
+                  relief="flat", bd=0, padx=12, pady=10, insertbackground=UI["acc"],
+                  highlightthickness=1, highlightbackground=UI["line"], highlightcolor=UI["acc"])
+    box.pack(fill="both", expand=True, padx=16)
     items = []  # [("file", path) | ("png", tmp)]
 
     def refresh():
         names = [("截图" if k == "png" else os.path.basename(p.rstrip("\\/"))) for k, p in items]
         info.config(text=("📎 %d 个附件：" % len(items) + "、".join(names)) if items else "")
+        if imgs:
+            face.config(image=imgs["curious" if items else "idle"])
 
     def grab_focus():
         """拖放后焦点还留在资源管理器，这里把弹窗抢回前台，保证 Enter 是按给弹窗的"""
@@ -438,7 +468,9 @@ def popup():
                 items.append(("png", png))
                 refresh()
             except Exception as e:
-                info.config(text="截图没粘上：%s" % e, fg="#c33")
+                info.config(text="截图没粘上：%s" % e, fg=UI["acc"])
+                if imgs:
+                    face.config(image=imgs["sad"])
         return "break"
 
     def save(event=None):
@@ -479,12 +511,48 @@ def popup():
     root.mainloop()
 
 
+# 界面配色和兔子下载器 RabbitDL 一套（奶油底、白卡片、红色主按钮）
+UI = {"bg": "#FFF0E2", "card": "#FFFFFF", "text": "#332A29", "muted": "#8A7A72", "line": "#E8D5C4",
+      "acc": "#C8372D", "acc_dark": "#A92B22", "soft": "#FBE3D3", "ok": "#2F7D4F", "font": "Microsoft YaHei UI"}
+
+
+def rabbit_images(tk):
+    """兔子表情（rabbit_art.py 里内嵌的小图）；没有这个文件就不显示兔子"""
+    try:
+        from rabbit_art import ART
+        return {k: tk.PhotoImage(data=v) for k, v in ART.items()}
+    except Exception:
+        return {}
+
+
+def ui_button(tk, parent, text, cmd, primary=False):
+    bg, fg, hov = (UI["acc"], "white", UI["acc_dark"]) if primary else (UI["card"], UI["text"], UI["soft"])
+    b = tk.Button(parent, text=text, command=cmd, bg=bg, fg=fg, activebackground=hov, activeforeground=fg,
+                  relief="flat", bd=0, padx=16 if primary else 12, pady=5, cursor="hand2",
+                  font=(UI["font"], 10, "bold" if primary else "normal"),
+                  highlightthickness=0 if primary else 1, highlightbackground=UI["line"])
+    b.bind("<Enter>", lambda e: b.config(bg=hov))
+    b.bind("<Leave>", lambda e: b.config(bg=bg))
+    return b
+
+
 def show_toast(msg):
     import tkinter as tk
     t = tk.Tk()
     t.overrideredirect(True)
     t.attributes("-topmost", True)
-    tk.Label(t, text=msg, bg="#333", fg="white", padx=12, pady=8).pack()
+    t.configure(bg=UI["acc"])
+    card = tk.Frame(t, bg=UI["bg"])
+    card.pack(padx=2, pady=2)
+    imgs = rabbit_images(tk)
+    if imgs.get("star_s"):
+        tk.Label(card, image=imgs["star_s"], bg=UI["bg"]).pack(side="left", padx=(10, 4), pady=8)
+    txt = tk.Frame(card, bg=UI["bg"])
+    txt.pack(side="left", padx=(4, 14), pady=8)
+    head, _, rest = msg.partition(" → ")
+    tk.Label(txt, text="存好了 ✓" if rest else msg, font=(UI["font"], 11, "bold"), fg=UI["text"], bg=UI["bg"]).pack(anchor="w")
+    if rest:
+        tk.Label(txt, text=rest, font=(UI["font"], 9), fg=UI["muted"], bg=UI["bg"], wraplength=460, justify="left").pack(anchor="w")
     t.update_idletasks()
     t.geometry("+%d+%d" % (t.winfo_screenwidth() - t.winfo_width() - 20,
                            t.winfo_screenheight() - t.winfo_height() - 60))
