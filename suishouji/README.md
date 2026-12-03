@@ -75,6 +75,8 @@ python suiji.py --uninstall          & rem 取消开机自启
 
 **便携模式**：在 `Suiji.exe` 或 `suiji.py` 旁边放一个 `config.json`，内容为 `{"folder": "D:\\你的文件夹"}`，就会优先用它，适合放在 U 盘里。默认配置保存在 `%APPDATA%\Suiji\config.json`。
 
+**图片视频、其他文件分开放（v1.2.0，可选）**：`config.json` 里再加 `"media_dir": "D:\\素材收件箱"`、`"files_dir": "D:\\文件"`，图片截图视频就存进 `media_dir\随手记_年-月\`，PDF、Word 等存进 `files_dir\年-月\`；文字还在 `folder` 的月文件里，链接自动指过去。不写就全放 `input\年-月\`。
+
 ## 自己打包 exe
 
 ```bat
