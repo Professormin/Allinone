@@ -1,3 +1,15 @@
+## 随手记 Suiji v1.2.0
+
+**新增**：图片视频、其他文件可以分开放。在 `config.json` 里加两行（可选）：
+- `"media_dir"`：图片、截图、视频存到这里的 `随手记_年-月/` 子文件夹（比如你的素材收件箱，交给别的整理工具）
+- `"files_dir"`：PDF、Word 等其他文件存到这里的 `年-月/` 子文件夹
+
+不写就和以前一样，附件都放在 `input/年-月/`。笔记里的链接自动指向文件实际的位置。
+
+**界面换新**：奶油色底、白色输入框、红色「保存」按钮，和兔子下载器 RabbitDL 一套；左上角的兔子会换表情（加了附件会好奇地看，存好了抱星星，出错会哭）。
+
+New in v1.2.0: optional `media_dir` / `files_dir` in config.json to route images/videos and other files to separate folders.
+
 ## 随手记 Suiji v1.1.0
 
 **新增**：弹窗右下角加了「📁 改保存位置」按钮，随时能换保存文件夹；窗口底部会显示当前保存在哪里。
