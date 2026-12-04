@@ -2,19 +2,18 @@
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>兔子表情灵感库</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#fff6eb;color:#412c24;font:16px system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:26px 20px}h1{color:#862f27;margin:0}p{line-height:1.6}input,textarea,button{font:inherit}input,textarea{padding:9px;border:1px solid #e1c2ac;border-radius:9px}textarea{width:100%;resize:vertical}button{cursor:pointer;color:#723124;background:#fff7ed;border:1px solid #e1c2ac;border-radius:9px;padding:8px}.layout{display:grid;grid-template-columns:310px 1fr;gap:18px}.setup{background:white;border:1px solid #eed9c8;border-radius:14px;padding:15px;min-width:0}.setup label{display:block;margin:10px 0 4px}#photo,#reference{width:100px;height:100px;object-fit:contain}#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:8px;margin-top:12px}#cards button{display:grid;justify-items:center;gap:5px;background:white;font-size:13px}#cards button[aria-pressed=true]{outline:2px solid #ad4436}#cards img{width:90px;height:90px;object-fit:contain}#copy{background:#a13e32;color:white}#search{width:100%}[hidden]{display:none!important}@media(max-width:700px){.layout{grid-template-columns:1fr}}
+*{box-sizing:border-box}body{margin:0;background:#fff6eb;color:#412c24;font:16px system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:26px 20px}h1{color:#862f27;margin:0}p{line-height:1.6}input,textarea,button{font:inherit}input,textarea{padding:9px;border:1px solid #e1c2ac;border-radius:9px}textarea{width:100%;resize:vertical}button{cursor:pointer;color:#723124;background:#fff7ed;border:1px solid #e1c2ac;border-radius:9px;padding:8px}.layout{display:grid;grid-template-columns:310px 1fr;gap:18px}.setup{background:white;border:1px solid #eed9c8;border-radius:14px;padding:15px;min-width:0}.setup label{display:block;margin:10px 0 4px}#reference{width:100px;height:100px;object-fit:contain}#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:8px;margin-top:12px}#cards button{display:grid;justify-items:center;gap:5px;background:white;font-size:13px}#cards button[aria-pressed=true]{outline:2px solid #ad4436}#cards img{width:90px;height:90px;object-fit:contain}#copy{background:#a13e32;color:white}#search{width:100%}[hidden]{display:none!important}@media(max-width:700px){.layout{grid-template-columns:1fr}}
 #featured{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 22px}#featured img{width:86px;height:86px;display:block}#featured button{background:#fff;border-color:#efd6c3}nav a{margin-right:16px;color:#862f27}#generate{background:#a13e32;color:white}</style>
 <main><h1>兔子表情灵感库</h1><p>从完整清单选动作参考，可做单张或整套表情。</p>
-<div class="layout"><section class="setup"><label for="mode">生成范围</label><select id="mode"><option value="single">单张表情</option><option value="pack">整套或多张</option></select><div id="pack-options" hidden><label for="range">编号范围</label><input id="range" value="1-218" placeholder="例如 1-16, 25, 31"></div><p><strong id="selected">先选一张兔子</strong></p><div><img id="reference" alt="选中的兔子" hidden><img id="photo" alt="你的参考照片" hidden></div>
-<label>自己的参考照片（可选）</label><button id="paste" type="button">从剪贴板粘贴照片</button><input id="upload" type="file" accept="image/*" aria-label="从文件选择照片">
-<p>你的照片决定画谁，兔子图提供动作和表情。照片在本页预览，需要和指令一起交给生图工具。</p><button id="copy-photo" type="button" hidden>复制我的照片</button> <a id="save-photo" hidden>保存我的照片</a>
+<div class="layout"><section class="setup"><label for="mode">生成范围</label><select id="mode"><option value="single">单张表情</option><option value="pack">整套或多张</option></select><div id="pack-options" hidden><label for="range">编号范围</label><input id="range" value="1-218" placeholder="例如 1-16, 25, 31"></div><p><strong id="selected">先选一张兔子</strong></p><div><img id="reference" alt="选中的兔子" hidden></div>
+<p>复制指令到生图工具。有自己的角色照片时，在那里附上照片即可。</p>
 <label for="idea">想生成什么</label><textarea id="idea" rows="3" placeholder="例如：把我的照片画成捂肚子笑的贴纸，加 HA HA!"></textarea>
 <label for="prompt">生成指令</label><textarea id="prompt" rows="7" readonly></textarea><button id="generate" type="button">生成指令</button> <button id="copy" type="button">复制指令</button> <button id="copy-image" type="button">复制参考图</button> <a id="download" hidden>保存所选兔子参考图</a>
 <p id="status" role="status"></p></section>
 <section id="catalog"><h2>完整表情清单 · 218 张</h2><input type="search" id="search" placeholder="按编号或英文表情名搜索" aria-label="搜索表情"><div id="cards"></div></section></div></main>
 <script>
 const $=id=>document.getElementById(id);
-let chosen,photoUrl,photoBlob;
+let chosen;
 let catalog=[];
 const path=n=>'examples/'+String(n).padStart(3,'0')+'.webp';
 function selectedRows(){
@@ -33,14 +32,12 @@ function refreshPrompt(){
  const targets=selectedRows();
  if(!targets.length){$('prompt').value='';return false;}
  const pack=$('mode').value==='pack';
- const character=photoBlob
-  ? '把随本指令附上的个人照片作为角色外形的首要参考，保留可辨认的脸型、发型、服装等特征。兔子样例只提供动作和表情。若未收到照片，请先提醒我补上。'
-  : '按我的描述设计角色，兔子样例提供动作和表情参考。';
+ const character='如果我在这条消息中附了照片，请以照片为角色外形参考，保留可辨认的特征。兔子图仅供动作和表情参考。如果没有附照片，请按我的描述设计角色。';
  const lines=pack
   ? ['请生成一套原创表情贴纸，共 '+targets.length+' 张。',character,
-     '动作参考目录 '+new URL('examples/',location.href).href+' 。编号对应三位数 WEBP 文件名。',
+     '每一条的兔子参考图链接如下。',
      '按编号分批生成并补齐缺项。每张导出独立透明 PNG，保留英文名，最后提供 ZIP 和编号清单。',
-     ...targets.map(([n,name])=>n+' · '+name)]
+     ...targets.map(([n,name])=>n+' · '+name+' · '+new URL(path(n),location.href).href)]
   : ['请生成一张原创表情贴纸。',character,
      '参考动作 '+targets[0][0]+' · '+targets[0][1]+'。参考图 '+new URL(path(targets[0][0]),location.href).href,
      '参考手部和脸型的变化，导出一张正方形透明 PNG。'];
@@ -59,33 +56,6 @@ $('mode').onchange=()=>{
  refreshPrompt();
 };
 $('range').oninput=refreshPrompt;
-function setPhoto(file){
- if(!file?.type.startsWith('image/'))return false;
- if(photoUrl)URL.revokeObjectURL(photoUrl);
- photoBlob=file;
- photoUrl=URL.createObjectURL(file);
- $('copy-photo').hidden=false;
- $('save-photo').hidden=false;
- $('save-photo').href=photoUrl;
- $('save-photo').download=file.name||'我的参考照片';
- $('photo').src=photoUrl;$('photo').hidden=false;
- $('status').textContent='照片已在本地预览。生成时请把照片和指令一起交给图片生成工具。';
- refreshPrompt();return true;
-}
-$('upload').onchange=()=>setPhoto($('upload').files[0]);
-document.addEventListener('paste',event=>{
- const photo=[...event.clipboardData.files].find(file=>file.type.startsWith('image/'));
- if(setPhoto(photo))event.preventDefault();
-});
-$('paste').onclick=async()=>{
- try{
-  for(const item of await navigator.clipboard.read()){
-   const type=item.types.find(t=>t.startsWith('image/'));
-   if(type&&setPhoto(await item.getType(type)))return;
-  }
-  $('status').textContent='剪贴板里没有图片。';
- }catch{$('status').textContent='请在页面按 Ctrl+V 或 ⌘V 粘贴图片。';}
-};
 $('idea').oninput=refreshPrompt;
 $('generate').onclick=()=>{
  if(!validatePrompt())return;
@@ -114,16 +84,9 @@ $('copy-image').onclick=async()=>{
   $('status').textContent='参考图已复制，可以直接粘贴图片。';
  }catch{$('status').textContent='此浏览器未允许复制图片。可右键参考图选择复制图像，或点保存参考图。';}
 };
-$('copy-photo').onclick=async()=>{
- if(!photoBlob)return;
- try{
-  await navigator.clipboard.write([new ClipboardItem({'image/png':toPng(photoBlob)})]);
-  $('status').textContent='我的照片已复制。请切到生图工具粘贴，再复制指令。';
- }catch{$('status').textContent='浏览器未允许复制图片，请保存我的照片，再附到生图工具。';}
-};
 $('copy').onclick=async()=>{
  if(!validatePrompt())return;
- try{await navigator.clipboard.writeText($('prompt').value);$('status').textContent=photoBlob?'已复制文字。请另把自己的照片附到同一条生成请求。':'已复制生成指令。';}
+ try{await navigator.clipboard.writeText($('prompt').value);$('status').textContent='已复制指令和兔子参考链接。';}
  catch{$('prompt').select();$('status').textContent='指令已选中，可以手动复制。';}
 };
 fetch('examples.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(rows=>{
