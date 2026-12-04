@@ -1,6 +1,8 @@
-# allinone
+# Allinone
 
-**iris 的效率工具和 AI 技能系列。每个子目录是一个独立的工具，可以单独拿走用。**
+**Iris 的公开 AI 技能与效率工具合集。每个子目录有独立的使用说明和入口。**
+
+[在线体验兔子表情灵感库](https://professormin.github.io/Allinone/emoji-sticker-studio/) · [在线体验视频素材匣](https://professormin.github.io/Allinone/video-material-inbox/) · [查看所有下载](zip/)
 
 > **📦 仓库迁移（2026-11-23）：** 原来的独立仓库 `suiji`、`beike`、`video-material-inbox`、`remotion-story-studio`、`Geek-Empire`、`safe-duplicate-cleaner` 已全部并进本仓库的子目录，原仓库已删除（`suiji` 是改名成了本仓库）。推送或发布前请先看 [迁移记录 MIGRATION.md](MIGRATION.md)，按新路径操作。
 
@@ -8,6 +10,7 @@
 
 | 目录 | 是什么 | 一句话说明 |
 | --- | --- | --- |
+| [`emoji-sticker-studio/`](emoji-sticker-studio/) | 在线创作工具与 AI Skill | 浏览 218 张兔子表情，按编号生成绘图指令，保存带参考图的 Markdown 记录 |
 | [`suishouji/`](suishouji/) | Windows 小工具 | 随手记：按 Ctrl+Alt+J，在任何软件里把一句话、截图、文件扔进本地文件夹，自动带时间戳 |
 | [`suiwen/`](suiwen/) | AI 技能 | 随手问：一次性问题都在一个置顶对话里问，默认每题独立；说「存档」写成知识卡片存进本地 |
 | [`yijuhua-guidang/`](yijuhua-guidang/) | AI 技能 | 一句话归档：发一句话就存进本地笔记库，不复述不追问，只回文件路径 |
