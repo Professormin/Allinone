@@ -26,11 +26,21 @@
 #cards button{min-width:0;overflow-wrap:anywhere;align-content:start}
 @media(max-width:700px){.setup{grid-template-columns:minmax(0,1fr);gap:10px}}
 
-.page-title{display:flex;align-items:center;gap:20px;padding:17px 22px;margin-bottom:12px;border:1px solid #ead0b8;border-radius:20px;background:linear-gradient(115deg,#ffe7d1,#fff3e6 72%)}
-.page-title img{width:88px;height:88px;flex:none;object-fit:contain}
-.page-title h1{font-size:clamp(26px,4vw,42px);letter-spacing:.02em;line-height:1.15}
-.page-title p{margin:7px 0 0;color:#694b3f}
-@media(max-width:520px){.page-title{gap:10px;padding:12px}.page-title img{width:62px;height:62px}.page-title p{font-size:14px}}
+ .page-title{
+  display:grid;justify-items:center;text-align:center;
+  gap:5px;padding:12px 12px 8px;margin:0 auto;
+}
+.page-title img{
+  display:block;width:76px;height:76px;object-fit:contain;
+}
+.page-title h1{
+  margin:0;color:#693328;
+  font-family:"Nunito","Hiragino Maru Gothic ProN","PingFang SC","Microsoft YaHei UI",system-ui,sans-serif;
+  font-size:clamp(28px,5vw,48px);font-weight:850;letter-spacing:.045em;line-height:1.18;
+}
+.page-title p{margin:7px 0 0;color:#725449;font-size:14px}
+.guide{display:table;margin:0 auto 18px;font-size:14px;text-underline-offset:3px}
+@media(max-width:520px){.page-title{padding-top:4px}.page-title img{width:62px;height:62px}}
 </style>
 <main><header class="page-title"><img src="rabbit-idea.png" width="88" height="88" alt=""><div><h1>兔子表情灵感库</h1><p>从完整清单选动作参考，可做单张或整套表情。</p></div></header>
 <a class="guide" href="guide.zh-CN.md" download="兔子表情灵感库使用说明.md">下载使用说明</a><div class="layout"><section class="setup"><div class="settings"><label for="mode">生成范围</label><select id="mode"><option value="single">单张表情</option><option value="pack">整套或多张</option></select><div id="pack-options" hidden><label for="range">编号范围</label><input id="range" value="1-218" placeholder="例如 1-16, 25, 31"></div><p><strong id="selected">先选一张兔子</strong></p><div><img id="reference" alt="选中的兔子" hidden></div>
