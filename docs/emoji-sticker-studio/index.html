@@ -12,12 +12,22 @@
 #status:empty{display:none}
 #catalog{margin-top:22px}
 #catalog h2{margin:0 0 8px}
-#cards{grid-template-columns:repeat(auto-fill,minmax(min(125px,100%),1fr))}
+#cards{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#cards button{flex:0 0 calc((100% - 56px)/8)}
+@media(max-width:1050px){#cards button{flex-basis:calc((100% - 40px)/6)}}
+@media(max-width:800px){#cards button{flex-basis:calc((100% - 24px)/4)}}
+@media(max-width:520px){#cards button{flex-basis:calc((100% - 16px)/3)}}
+@media(max-width:360px){#cards button{flex-basis:calc((100% - 8px)/2)}}
+.guide{display:inline-block;margin-bottom:14px;color:#862f27}
+.creation-note{max-width:650px;margin:44px auto 12px;padding:24px 12px 0;border-top:1px solid #e8cbbb;text-align:center}
+.creation-note h2{font-size:20px;color:#862f27}
+.creation-note strong{display:block;font-size:18px}
+
 #cards button{min-width:0;overflow-wrap:anywhere;align-content:start}
 @media(max-width:700px){.setup{grid-template-columns:minmax(0,1fr);gap:10px}}
 </style>
 <main><h1>兔子表情灵感库</h1><p>从完整清单选动作参考，可做单张或整套表情。</p>
-<div class="layout"><section class="setup"><div class="settings"><label for="mode">生成范围</label><select id="mode"><option value="single">单张表情</option><option value="pack">整套或多张</option></select><div id="pack-options" hidden><label for="range">编号范围</label><input id="range" value="1-218" placeholder="例如 1-16, 25, 31"></div><p><strong id="selected">先选一张兔子</strong></p><div><img id="reference" alt="选中的兔子" hidden></div>
+<a class="guide" href="guide.zh-CN.md" download="兔子表情灵感库使用说明.md">下载使用说明</a><div class="layout"><section class="setup"><div class="settings"><label for="mode">生成范围</label><select id="mode"><option value="single">单张表情</option><option value="pack">整套或多张</option></select><div id="pack-options" hidden><label for="range">编号范围</label><input id="range" value="1-218" placeholder="例如 1-16, 25, 31"></div><p><strong id="selected">先选一张兔子</strong></p><div><img id="reference" alt="选中的兔子" hidden></div>
 <p>复制指令到生图工具。有自己的角色照片时，在那里附上照片即可。</p>
 <label for="idea">想生成什么</label><textarea id="idea" rows="3" placeholder="例如：把我的照片画成捂肚子笑的贴纸，加 HA HA!"></textarea>
 </div><div class="output"><label for="prompt">生成指令</label><textarea id="prompt" rows="7" readonly></textarea><button id="generate" type="button">生成指令</button> <button id="copy" type="button">复制指令</button> <button id="copy-image" type="button">复制参考图</button> <a id="download" hidden>保存所选兔子参考图</a>
@@ -31,7 +41,12 @@
 <p>图片会嵌入下载的 Markdown，留在你的设备上。</p>
 <button id="save-record" type="button">下载 Markdown 记录</button></details>
 <p id="status" role="status"></p></div></section>
-<section id="catalog"><h2>完整表情清单 · 218 张</h2><input type="search" id="search" placeholder="按编号或英文表情名搜索" aria-label="搜索表情"><div id="cards"></div></section></div></main>
+<section id="catalog"><h2>完整表情清单 · 218 张</h2><input type="search" id="search" placeholder="按编号或英文表情名搜索" aria-label="搜索表情"><div id="cards"></div></section></div>
+<footer class="creation-note"><h2>我为什么做这个网页</h2>
+<p>我喜欢兔子，也想看看一张参考图能延伸出多少种表情。做着做着，就有了这 218 张兔子和这个灵感库。</p>
+<p><strong>从兴趣出发，把喜欢的事做成好用的工具。</strong></p>
+<p>我希望 AI 能让生活和工作更丰富，也让重复的步骤少一点。你可以只挑一张喜欢的表情，从一个小点子开始。</p>
+</footer></main>
 <script>
 const $=id=>document.getElementById(id);
 let chosen;
