@@ -11,7 +11,11 @@
 <label for="prompt">生成指令</label><textarea id="prompt" rows="7" readonly></textarea><button id="generate" type="button">生成指令</button> <button id="copy" type="button">复制指令</button> <button id="copy-image" type="button">复制参考图</button> <a id="download" hidden>保存所选兔子参考图</a>
 <details id="archive"><summary>保存生成记录（Markdown）</summary>
 <label for="record-photo">将自己的参考照片一并保存（可选）</label>
+<button id="paste-photo" type="button">粘贴参考图</button>
 <input id="record-photo" type="file" accept="image/*">
+<p>也可以在这里按 Ctrl+V 或 ⌘V。</p>
+<img id="record-preview" alt="已添加的参考图片" width="120" height="120" style="object-fit:contain" hidden>
+<button id="clear-photo" type="button" hidden>移除照片</button>
 <p>图片会嵌入下载的 Markdown，留在你的设备上。</p>
 <button id="save-record" type="button">下载 Markdown 记录</button></details>
 <p id="status" role="status"></p></section>
@@ -94,6 +98,55 @@ $('copy').onclick=async()=>{
  try{await navigator.clipboard.writeText($('prompt').value);$('status').textContent='已复制指令和兔子参考链接。';}
  catch{$('prompt').select();$('status').textContent='指令已选中，可以手动复制。';}
 };
+let recordPhoto,recordPreviewUrl;
+function setRecordPhoto(blob){
+ if(blob&&!blob.type.startsWith('image/'))return false;
+ if(recordPreviewUrl)URL.revokeObjectURL(recordPreviewUrl);
+ recordPhoto=blob;
+ const preview=$('record-preview');
+ if(blob){
+  recordPreviewUrl=URL.createObjectURL(blob);
+  preview.src=recordPreviewUrl;
+ }else{
+  recordPreviewUrl=undefined;
+  preview.removeAttribute('src');
+ }
+ preview.hidden=!blob;
+ $('clear-photo').hidden=!blob;
+ $('status').textContent=blob?'参考图已添加，下载 Markdown 时会一并保存。':'已移除参考照片。';
+ return true;
+}
+$('record-photo').onchange=()=>{
+ const photo=$('record-photo').files[0];
+ if(photo)setRecordPhoto(photo);
+};
+$('clear-photo').onclick=()=>{
+ $('record-photo').value='';
+ setRecordPhoto(undefined);
+};
+document.addEventListener('paste',event=>{
+ if(!$('archive').open)return;
+ const image=[...(event.clipboardData?.items??[])].find(item=>item.kind==='file'&&item.type.startsWith('image/'))?.getAsFile();
+ if(!image)return;
+ if(setRecordPhoto(image)){
+  $('record-photo').value='';
+  event.preventDefault();
+ }
+});
+$('paste-photo').onclick=async()=>{
+ try{
+  for(const item of await navigator.clipboard.read()){
+   const type=item.types.find(value=>value.startsWith('image/'));
+   if(type&&setRecordPhoto(await item.getType(type))){
+    $('record-photo').value='';
+    return;
+   }
+  }
+  $('status').textContent='剪贴板里没有图片。';
+ }catch{
+  $('status').textContent='浏览器未允许读取剪贴板。请在当前页按 Ctrl+V 或 ⌘V。';
+ }
+};
 function imageData(blob){
  return new Promise((resolve,reject)=>{
   const reader=new FileReader();
@@ -113,7 +166,7 @@ $('save-record').onclick=async()=>{
  const button=$('save-record');
  const targets=selectedRows();
  const instruction=$('prompt').value;
- const photo=$('record-photo').files[0];
+ const photo=recordPhoto;
  button.disabled=true;
  $('status').textContent='正在整理 '+targets.length+' 张参考图…';
  try{
