@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>兔子表情灵感库</title>
+<title>兔子表情灵感库</title><link rel="icon" type="image/png" href="rabbit-idea.png">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff6eb;color:#412c24;font:16px system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:26px 20px}h1{color:#862f27;margin:0}p{line-height:1.6}input,textarea,button{font:inherit}input,textarea{padding:9px;border:1px solid #e1c2ac;border-radius:9px}textarea{width:100%;resize:vertical}button{cursor:pointer;color:#723124;background:#fff7ed;border:1px solid #e1c2ac;border-radius:9px;padding:8px}.layout{display:grid;grid-template-columns:310px 1fr;gap:18px}.setup{background:white;border:1px solid #eed9c8;border-radius:14px;padding:15px;min-width:0}.setup label{display:block;margin:10px 0 4px}#reference{width:100px;height:100px;object-fit:contain}#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:8px;margin-top:12px}#cards button{display:grid;justify-items:center;gap:5px;background:white;font-size:13px}#cards button[aria-pressed=true]{outline:2px solid #ad4436}#cards img{width:90px;height:90px;object-fit:contain}#copy{background:#a13e32;color:white}#search{width:100%}[hidden]{display:none!important}@media(max-width:700px){.layout{grid-template-columns:1fr}}
 #featured{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 22px}#featured img{width:86px;height:86px;display:block}#featured button{background:#fff;border-color:#efd6c3}nav a{margin-right:16px;color:#862f27}#generate{background:#a13e32;color:white}
@@ -25,8 +25,14 @@
 
 #cards button{min-width:0;overflow-wrap:anywhere;align-content:start}
 @media(max-width:700px){.setup{grid-template-columns:minmax(0,1fr);gap:10px}}
+
+.page-title{display:flex;align-items:center;gap:20px;padding:17px 22px;margin-bottom:12px;border:1px solid #ead0b8;border-radius:20px;background:linear-gradient(115deg,#ffe7d1,#fff3e6 72%)}
+.page-title img{width:88px;height:88px;flex:none;object-fit:contain}
+.page-title h1{font-size:clamp(26px,4vw,42px);letter-spacing:.02em;line-height:1.15}
+.page-title p{margin:7px 0 0;color:#694b3f}
+@media(max-width:520px){.page-title{gap:10px;padding:12px}.page-title img{width:62px;height:62px}.page-title p{font-size:14px}}
 </style>
-<main><h1>兔子表情灵感库</h1><p>从完整清单选动作参考，可做单张或整套表情。</p>
+<main><header class="page-title"><img src="rabbit-idea.png" width="88" height="88" alt=""><div><h1>兔子表情灵感库</h1><p>从完整清单选动作参考，可做单张或整套表情。</p></div></header>
 <a class="guide" href="guide.zh-CN.md" download="兔子表情灵感库使用说明.md">下载使用说明</a><div class="layout"><section class="setup"><div class="settings"><label for="mode">生成范围</label><select id="mode"><option value="single">单张表情</option><option value="pack">整套或多张</option></select><div id="pack-options" hidden><label for="range">编号范围</label><input id="range" value="1-218" placeholder="例如 1-16, 25, 31"></div><p><strong id="selected">先选一张兔子</strong></p><div><img id="reference" alt="选中的兔子" hidden></div>
 <p>复制指令到生图工具。有自己的角色照片时，在那里附上照片即可。</p>
 <label for="idea">想生成什么</label><textarea id="idea" rows="3" placeholder="例如：把我的照片画成捂肚子笑的贴纸，加 HA HA!"></textarea>
