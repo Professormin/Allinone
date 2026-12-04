@@ -4,30 +4,70 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff6eb;color:#412c24;font:16px system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:26px 20px}h1{color:#862f27;margin:0}p{line-height:1.6}input,textarea,button{font:inherit}input,textarea{padding:9px;border:1px solid #e1c2ac;border-radius:9px}textarea{width:100%;resize:vertical}button{cursor:pointer;color:#723124;background:#fff7ed;border:1px solid #e1c2ac;border-radius:9px;padding:8px}.layout{display:grid;grid-template-columns:310px 1fr;gap:18px}.setup{background:white;border:1px solid #eed9c8;border-radius:14px;padding:15px;min-width:0}.setup label{display:block;margin:10px 0 4px}#photo,#reference{width:100px;height:100px;object-fit:contain}#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:8px;margin-top:12px}#cards button{display:grid;justify-items:center;gap:5px;background:white;font-size:13px}#cards button[aria-pressed=true]{outline:2px solid #ad4436}#cards img{width:90px;height:90px;object-fit:contain}#copy{background:#a13e32;color:white}#search{width:100%}[hidden]{display:none!important}@media(max-width:700px){.layout{grid-template-columns:1fr}}
 #featured{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 22px}#featured img{width:86px;height:86px;display:block}#featured button{background:#fff;border-color:#efd6c3}nav a{margin-right:16px;color:#862f27}#generate{background:#a13e32;color:white}</style>
-<main><h1>兔子表情灵感库</h1><p>从 218 张兔子里挑一个动作，再用自己的照片或角色做一张新图。</p>
-<nav><a href="#featured-section">精选兔子</a><a href="#catalog">查看完整原始清单（218 张兔子）</a></nav><section id="featured-section"><h2>精选兔子</h2><div id="featured"></div></section><div class="layout"><section class="setup"><strong id="selected">先选一张兔子</strong><div><img id="reference" alt="选中的兔子" hidden><img id="photo" alt="你的参考照片" hidden></div>
+<main><h1>兔子表情灵感库</h1><p>从完整清单选动作参考，可做单张或整套表情。</p>
+<div class="layout"><section class="setup"><label for="mode">生成范围</label><select id="mode"><option value="single">单张表情</option><option value="pack">整套或多张</option></select><div id="pack-options" hidden><label for="range">编号范围</label><input id="range" value="1-218" placeholder="例如 1-16, 25, 31"></div><p><strong id="selected">先选一张兔子</strong></p><div><img id="reference" alt="选中的兔子" hidden><img id="photo" alt="你的参考照片" hidden></div>
 <label>自己的参考照片（可选）</label><button id="paste" type="button">从剪贴板粘贴照片</button><input id="upload" type="file" accept="image/*" aria-label="从文件选择照片">
-<p>也可以在此页按 Ctrl+V 或 ⌘V。</p>
+<p>你的照片决定画谁，兔子图提供动作和表情。照片在本页预览，需要和指令一起交给生图工具。</p><button id="copy-photo" type="button" hidden>复制我的照片</button> <a id="save-photo" hidden>保存我的照片</a>
 <label for="idea">想生成什么</label><textarea id="idea" rows="3" placeholder="例如：把我的照片画成捂肚子笑的贴纸，加 HA HA!"></textarea>
 <label for="prompt">生成指令</label><textarea id="prompt" rows="7" readonly></textarea><button id="generate" type="button">生成指令</button> <button id="copy" type="button">复制指令</button> <button id="copy-image" type="button">复制参考图</button> <a id="download" hidden>保存所选兔子参考图</a>
 <p id="status" role="status"></p></section>
 <section id="catalog"><h2>完整表情清单 · 218 张</h2><input type="search" id="search" placeholder="按编号或英文表情名搜索" aria-label="搜索表情"><div id="cards"></div></section></div></main>
 <script>
 const $=id=>document.getElementById(id);
-let chosen,photoUrl;
+let chosen,photoUrl,photoBlob;
+let catalog=[];
 const path=n=>'examples/'+String(n).padStart(3,'0')+'.webp';
-function refreshPrompt(){
- if(!chosen)return;
- const [number,name]=chosen;
- const reference=new URL(path(number),location.href).href;
- $('prompt').value=['请生成一张原创表情贴纸。','参考动作 '+number+' · '+name+'。参考图 '+reference,
- photoUrl?'我会附上自己的照片，请保留人物或角色的辨识特征。':'请按我的描述设计角色。',
- '参考耳朵、手部、脸型和表情的配合。导出一张正方形透明 PNG。',$('idea').value.trim()].filter(Boolean).join('\n');
+function selectedRows(){
+ if($('mode').value==='single')return chosen?[chosen]:[];
+ const numbers=new Set();
+ for(const token of $('range').value.trim().split(/[,，]/)){
+  const match=token.trim().match(/^(\d{1,3})(?:\s*[-–]\s*(\d{1,3}))?$/);
+  if(!match)return [];
+  const first=Number(match[1]),last=Number(match[2]??match[1]);
+  if(first<1||last>218||first>last)return [];
+  for(let i=first;i<=last;i++)numbers.add(i);
+ }
+ return catalog.filter(([number])=>numbers.has(number));
 }
+function refreshPrompt(){
+ const targets=selectedRows();
+ if(!targets.length){$('prompt').value='';return false;}
+ const pack=$('mode').value==='pack';
+ const character=photoBlob
+  ? '把随本指令附上的个人照片作为角色外形的首要参考，保留可辨认的脸型、发型、服装等特征。兔子样例只提供动作和表情。若未收到照片，请先提醒我补上。'
+  : '按我的描述设计角色，兔子样例提供动作和表情参考。';
+ const lines=pack
+  ? ['请生成一套原创表情贴纸，共 '+targets.length+' 张。',character,
+     '动作参考目录 '+new URL('examples/',location.href).href+' 。编号对应三位数 WEBP 文件名。',
+     '按编号分批生成并补齐缺项。每张导出独立透明 PNG，保留英文名，最后提供 ZIP 和编号清单。',
+     ...targets.map(([n,name])=>n+' · '+name)]
+  : ['请生成一张原创表情贴纸。',character,
+     '参考动作 '+targets[0][0]+' · '+targets[0][1]+'。参考图 '+new URL(path(targets[0][0]),location.href).href,
+     '参考手部和脸型的变化，导出一张正方形透明 PNG。'];
+ $('prompt').value=[...lines,$('idea').value.trim()].filter(Boolean).join('\n');
+ return true;
+}
+function validatePrompt(){
+ if(refreshPrompt())return true;
+ $('status').textContent=$('mode').value==='pack'
+   ? '请输入 1–218 内的编号范围，并等待目录加载完成。'
+   : '请先在完整清单中选一张表情。';
+ return false;
+}
+$('mode').onchange=()=>{
+ $('pack-options').hidden=$('mode').value!=='pack';
+ refreshPrompt();
+};
+$('range').oninput=refreshPrompt;
 function setPhoto(file){
  if(!file?.type.startsWith('image/'))return false;
  if(photoUrl)URL.revokeObjectURL(photoUrl);
+ photoBlob=file;
  photoUrl=URL.createObjectURL(file);
+ $('copy-photo').hidden=false;
+ $('save-photo').hidden=false;
+ $('save-photo').href=photoUrl;
+ $('save-photo').download=file.name||'我的参考照片';
  $('photo').src=photoUrl;$('photo').hidden=false;
  $('status').textContent='照片已在本地预览。生成时请把照片和指令一起交给图片生成工具。';
  refreshPrompt();return true;
@@ -48,15 +88,17 @@ $('paste').onclick=async()=>{
 };
 $('idea').oninput=refreshPrompt;
 $('generate').onclick=()=>{
- if(!chosen){$('status').textContent='请先从精选或完整清单里选一张兔子。';return;}
- refreshPrompt();
+ if(!validatePrompt())return;
  $('prompt').focus();
  $('status').textContent='指令已生成，可以复制指令和参考图。';
 };
 async function referencePng(number){
  const response=await fetch(path(number));
  if(!response.ok)throw Error(response.status);
- const bitmap=await createImageBitmap(await response.blob());
+ return toPng(await response.blob());
+}
+async function toPng(blob){
+ const bitmap=await createImageBitmap(blob);
  const canvas=document.createElement('canvas');
  canvas.width=bitmap.width;
  canvas.height=bitmap.height;
@@ -72,12 +114,20 @@ $('copy-image').onclick=async()=>{
   $('status').textContent='参考图已复制，可以直接粘贴图片。';
  }catch{$('status').textContent='此浏览器未允许复制图片。可右键参考图选择复制图像，或点保存参考图。';}
 };
+$('copy-photo').onclick=async()=>{
+ if(!photoBlob)return;
+ try{
+  await navigator.clipboard.write([new ClipboardItem({'image/png':toPng(photoBlob)})]);
+  $('status').textContent='我的照片已复制。请切到生图工具粘贴，再复制指令。';
+ }catch{$('status').textContent='浏览器未允许复制图片，请保存我的照片，再附到生图工具。';}
+};
 $('copy').onclick=async()=>{
- if(!chosen){$('status').textContent='请先选一张表情。';return;}
- try{await navigator.clipboard.writeText($('prompt').value);$('status').textContent='已复制生成指令。';}
+ if(!validatePrompt())return;
+ try{await navigator.clipboard.writeText($('prompt').value);$('status').textContent=photoBlob?'已复制文字。请另把自己的照片附到同一条生成请求。':'已复制生成指令。';}
  catch{$('prompt').select();$('status').textContent='指令已选中，可以手动复制。';}
 };
 fetch('examples.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(rows=>{
+ catalog=rows;
  const buttons=rows.map(row=>{
   const [number,name]=row;
   const button=document.createElement('button');
@@ -95,11 +145,7 @@ fetch('examples.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()})
   return button;
  });
  $('cards').append(...buttons);
- for(const number of [3,7,15,18,31,72,120,210]){
-  const card=buttons[number-1].cloneNode(true);
-  card.onclick=()=>buttons[number-1].click();
-  $('featured').append(card);
- }
+ refreshPrompt();
  $('search').oninput=()=>{
   const term=$('search').value.trim().toLowerCase();
   buttons.forEach(button=>button.hidden=!button.textContent.toLowerCase().includes(term));
