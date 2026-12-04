@@ -9,6 +9,11 @@
 <p>复制指令到生图工具。有自己的角色照片时，在那里附上照片即可。</p>
 <label for="idea">想生成什么</label><textarea id="idea" rows="3" placeholder="例如：把我的照片画成捂肚子笑的贴纸，加 HA HA!"></textarea>
 <label for="prompt">生成指令</label><textarea id="prompt" rows="7" readonly></textarea><button id="generate" type="button">生成指令</button> <button id="copy" type="button">复制指令</button> <button id="copy-image" type="button">复制参考图</button> <a id="download" hidden>保存所选兔子参考图</a>
+<details id="archive"><summary>保存生成记录（Markdown）</summary>
+<label for="record-photo">将自己的参考照片一并保存（可选）</label>
+<input id="record-photo" type="file" accept="image/*">
+<p>图片会嵌入下载的 Markdown，留在你的设备上。</p>
+<button id="save-record" type="button">下载 Markdown 记录</button></details>
 <p id="status" role="status"></p></section>
 <section id="catalog"><h2>完整表情清单 · 218 张</h2><input type="search" id="search" placeholder="按编号或英文表情名搜索" aria-label="搜索表情"><div id="cards"></div></section></div></main>
 <script>
@@ -88,6 +93,51 @@ $('copy').onclick=async()=>{
  if(!validatePrompt())return;
  try{await navigator.clipboard.writeText($('prompt').value);$('status').textContent='已复制指令和兔子参考链接。';}
  catch{$('prompt').select();$('status').textContent='指令已选中，可以手动复制。';}
+};
+function imageData(blob){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>resolve(reader.result);
+  reader.onerror=()=>reject(reader.error);
+  reader.readAsDataURL(blob);
+ });
+}
+async function rabbitMarkdown([number,name]){
+ const response=await fetch(path(number));
+ if(!response.ok)throw Error('参考图 '+number+' 下载失败');
+ const encoded=await imageData(await response.blob());
+ return '### '+number+' · '+name+'\n\n![兔子动作 '+number+']('+encoded+')';
+}
+$('save-record').onclick=async()=>{
+ if(!validatePrompt())return;
+ const button=$('save-record');
+ const targets=selectedRows();
+ const instruction=$('prompt').value;
+ const photo=$('record-photo').files[0];
+ button.disabled=true;
+ $('status').textContent='正在整理 '+targets.length+' 张参考图…';
+ try{
+  const fence='`'.repeat(Math.max(3,...(instruction.match(/`+/g)??[]).map(x=>x.length+1)));
+  const parts=['# 表情生成记录','## 生成指令',fence+'text\n'+instruction+'\n'+fence];
+  if(photo){
+   if(!photo.type.startsWith('image/'))throw Error('请选择图片文件');
+   parts.push('## 我的角色参考','![我的参考照片]('+await imageData(photo)+')');
+  }
+  parts.push('## 兔子动作参考');
+  for(let start=0;start<targets.length;start+=8){
+   parts.push(...await Promise.all(targets.slice(start,start+8).map(rabbitMarkdown)));
+  }
+  const url=URL.createObjectURL(new Blob([parts.join('\n\n')+'\n'],{type:'text/markdown;charset=utf-8'}));
+  const download=document.createElement('a');
+  download.href=url;
+  download.download='表情生成记录-'+String(targets[0][0]).padStart(3,'0')+(targets.length>1?'-共'+targets.length+'张':'')+'.md';
+  document.body.append(download);
+  download.click();
+  download.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  $('status').textContent='已生成 Markdown 下载。';
+ }catch(error){$('status').textContent='保存失败：'+error.message;}
+ finally{button.disabled=false;}
 };
 fetch('examples.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(rows=>{
  catalog=rows;
