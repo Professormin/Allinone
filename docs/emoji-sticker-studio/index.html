@@ -3,15 +3,15 @@
 <title>兔子表情灵感库</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff6eb;color:#412c24;font:16px system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:26px 20px}h1{color:#862f27;margin:0}p{line-height:1.6}input,textarea,button{font:inherit}input,textarea{padding:9px;border:1px solid #e1c2ac;border-radius:9px}textarea{width:100%;resize:vertical}button{cursor:pointer;color:#723124;background:#fff7ed;border:1px solid #e1c2ac;border-radius:9px;padding:8px}.layout{display:grid;grid-template-columns:310px 1fr;gap:18px}.setup{background:white;border:1px solid #eed9c8;border-radius:14px;padding:15px;min-width:0}.setup label{display:block;margin:10px 0 4px}#photo,#reference{width:100px;height:100px;object-fit:contain}#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:8px;margin-top:12px}#cards button{display:grid;justify-items:center;gap:5px;background:white;font-size:13px}#cards button[aria-pressed=true]{outline:2px solid #ad4436}#cards img{width:90px;height:90px;object-fit:contain}#copy{background:#a13e32;color:white}#search{width:100%}[hidden]{display:none!important}@media(max-width:700px){.layout{grid-template-columns:1fr}}
-</style>
+#featured{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 22px}#featured img{width:86px;height:86px;display:block}#featured button{background:#fff;border-color:#efd6c3}nav a{margin-right:16px;color:#862f27}#generate{background:#a13e32;color:white}</style>
 <main><h1>兔子表情灵感库</h1><p>从 218 张兔子里挑一个动作，再用自己的照片或角色做一张新图。</p>
-<div class="layout"><section class="setup"><strong id="selected">先选一张兔子</strong><div><img id="reference" alt="选中的兔子" hidden><img id="photo" alt="你的参考照片" hidden></div>
+<nav><a href="#featured-section">精选兔子</a><a href="#catalog">查看完整原始清单（218 张兔子）</a></nav><section id="featured-section"><h2>精选兔子</h2><div id="featured"></div></section><div class="layout"><section class="setup"><strong id="selected">先选一张兔子</strong><div><img id="reference" alt="选中的兔子" hidden><img id="photo" alt="你的参考照片" hidden></div>
 <label>自己的参考照片（可选）</label><button id="paste" type="button">从剪贴板粘贴照片</button><input id="upload" type="file" accept="image/*" aria-label="从文件选择照片">
 <p>也可以在此页按 Ctrl+V 或 ⌘V。</p>
 <label for="idea">想生成什么</label><textarea id="idea" rows="3" placeholder="例如：把我的照片画成捂肚子笑的贴纸，加 HA HA!"></textarea>
-<label for="prompt">生成指令</label><textarea id="prompt" rows="7" readonly></textarea><button id="copy">复制指令</button> <a id="download" hidden>保存所选兔子参考图</a>
+<label for="prompt">生成指令</label><textarea id="prompt" rows="7" readonly></textarea><button id="generate" type="button">生成指令</button> <button id="copy" type="button">复制指令</button> <button id="copy-image" type="button">复制参考图</button> <a id="download" hidden>保存所选兔子参考图</a>
 <p id="status" role="status"></p></section>
-<section><input type="search" id="search" placeholder="按编号或英文表情名搜索" aria-label="搜索表情"><div id="cards"></div></section></div></main>
+<section id="catalog"><h2>完整表情清单 · 218 张</h2><input type="search" id="search" placeholder="按编号或英文表情名搜索" aria-label="搜索表情"><div id="cards"></div></section></div></main>
 <script>
 const $=id=>document.getElementById(id);
 let chosen,photoUrl;
@@ -47,6 +47,31 @@ $('paste').onclick=async()=>{
  }catch{$('status').textContent='请在页面按 Ctrl+V 或 ⌘V 粘贴图片。';}
 };
 $('idea').oninput=refreshPrompt;
+$('generate').onclick=()=>{
+ if(!chosen){$('status').textContent='请先从精选或完整清单里选一张兔子。';return;}
+ refreshPrompt();
+ $('prompt').focus();
+ $('status').textContent='指令已生成，可以复制指令和参考图。';
+};
+async function referencePng(number){
+ const response=await fetch(path(number));
+ if(!response.ok)throw Error(response.status);
+ const bitmap=await createImageBitmap(await response.blob());
+ const canvas=document.createElement('canvas');
+ canvas.width=bitmap.width;
+ canvas.height=bitmap.height;
+ canvas.getContext('2d').drawImage(bitmap,0,0);
+ bitmap.close();
+ return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('PNG conversion failed')),'image/png'));
+}
+$('copy-image').onclick=async()=>{
+ if(!chosen){$('status').textContent='请先选一张兔子。';return;}
+ try{
+  if(!navigator.clipboard?.write||!window.ClipboardItem)throw Error('Clipboard unavailable');
+  await navigator.clipboard.write([new ClipboardItem({'image/png':referencePng(chosen[0])})]);
+  $('status').textContent='参考图已复制，可以直接粘贴图片。';
+ }catch{$('status').textContent='此浏览器未允许复制图片。可右键参考图选择复制图像，或点保存参考图。';}
+};
 $('copy').onclick=async()=>{
  if(!chosen){$('status').textContent='请先选一张表情。';return;}
  try{await navigator.clipboard.writeText($('prompt').value);$('status').textContent='已复制生成指令。';}
@@ -70,6 +95,11 @@ fetch('examples.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()})
   return button;
  });
  $('cards').append(...buttons);
+ for(const number of [3,7,15,18,31,72,120,210]){
+  const card=buttons[number-1].cloneNode(true);
+  card.onclick=()=>buttons[number-1].click();
+  $('featured').append(card);
+ }
  $('search').oninput=()=>{
   const term=$('search').value.trim().toLowerCase();
   buttons.forEach(button=>button.hidden=!button.textContent.toLowerCase().includes(term));
