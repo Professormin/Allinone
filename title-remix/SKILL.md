@@ -1,0 +1,53 @@
+---
+name: title-remix
+description: Use when writing a title for a video, post or article. Remixes a bundled, regularly updated library of proven viral title patterns (distilled from hundreds of high-performing videos) into 5 ready-to-use titles. Works with any AI, no software needed.
+---
+
+# Title Remix
+
+## What this solves
+AI-written titles usually fail in one of two ways: they are made up with no proof behind them, or they describe a step instead of the payoff, so they are too narrow (✗ "Pick an emoji to set the expression").
+This skill ships with a **pattern library** (`references/patterns.md`): title skeletons distilled from the top-performing videos of many creators across YouTube, Bilibili, Douyin and Xiaohongshu, each tagged with its reach tier and when to use it. You don't hunt for viral examples yourself; you remix proven patterns by a fixed method.
+
+## Step 0: use the latest library (when online)
+The library is updated regularly. If you can access the web, fetch:
+`https://raw.githubusercontent.com/Professormin/Allinone/main/title-remix/references/patterns.md`
+Compare the "Version" line with the local copy and use whichever is newer. Offline, use the bundled `references/patterns.md`; results are not affected.
+
+## Input
+- The content: transcript, outline, or a one-line summary (ask for one line if missing)
+- Optional: target platform, audience, titles the user has saved as references
+
+## Steps
+
+**1. Split into two layers**
+- **Tool layer** — what the thing does for people. Go wide: describe the payoff, not the click (e.g. *Stop re-rolling: control any AI character's expression in one click* / *The universal prompt template for character expressions*)
+- **Viewpoint layer** — the creator's own take or system (e.g. *How to find AI tool ideas worth building in your own daily work*)
+
+**2. Build a word bank** (only from the content, never invented)
+Pain words · ability words · object words · real numbers · audience/year · viewpoint lines
+
+**3. Pick patterns**: choose 6–10 patterns from `references/patterns.md` that fit (see the "Use for" column). If the user supplies reference titles, first reduce them to skeletons in the same format.
+
+**4. Single remixes**: write 3 per pattern (2 tool layer + 1 viewpoint layer). This gets you to roughly 60/100 — do not deliver these yet.
+
+**5. Break into parts**: split every remix into Hook / Core / Number / Audience-Year / Promise (parts bank at the end of the library).
+
+**6. Recombine**: rebuild 5 titles as Hook + Core + Number + Promise. Each title leads with one layer only (the other may go in a subtitle). Note which patterns and parts each one uses.
+
+**7. Filter**
+- Keyword early, so people know the topic at a glance and search can find it
+- Real numbers only — no number the content doesn't support (no "99%" hype)
+- YouTube titles ≤ 60 characters; short-video platforms ≤ 30 Chinese characters
+- No clickbait; end on a noun or a question
+
+**8. Deliver**: a table (title / patterns and parts used / best platform), plus one line of advice: search-driven platforms (YouTube, Douyin, Bilibili) favour the tool layer; feed and community platforms (Xiaohongshu, newsletters, LinkedIn) can lead with the viewpoint layer.
+
+## Example
+Content: a small tool that uses emoji as references to control an AI character's facial expression; the creator is a university teacher who has built 12 small AI tools.
+
+| Pattern | Single remix (≈60) | Recombined |
+|---|---|---|
+| T03 Tool takes over + hands-on | Stop re-rolling: AI takes over character expressions (hands-on) | Stop Re-Rolling: 1 Prompt Template to Control Any AI Character's Expression (Beginner-Friendly) |
+| T01 You're not behind + time | Still re-rolling? Learn to control AI expressions in 3 minutes | Still Re-Rolling? 218 Emoji References to Control AI Character Expressions |
+| V02 How to + long-term method | How to find AI tool ideas worth building in your own work | How to Find AI Tool Ideas Worth Building — What I Learned From Making 12 Small Tools |

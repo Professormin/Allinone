@@ -22,6 +22,8 @@
 | [`web-gallery-grabber/`](web-gallery-grabber/) | 电脑小工具 + AI 技能 | 网页图库一键存图：一个网页上的图全部下载原图，按图下的名字命名，附下载清单 |
 | [`codex-proxy-fix/`](codex-proxy-fix/) | Windows 小工具 | Codex 代理修复：开着加速器 Codex 却连不上网时双击一下，把失效的代理变量同步到加速器当前端口 |
 | [`prompt/`](prompt/) | AI 技能 | prompt：说一句 prompt，按当前对话从你的提示词库挑几条做成左划右划卡片，选中后自动填好空位 |
+| [`shengchan-biaoti/`](shengchan-biaoti/) | AI 技能 | 生产标题：自带从爆款账号蒸馏的标题句式模板库，按工具层/观点层仿写、拆件、组合，出 5 个能直接用的标题 |
+| [`title-remix/`](title-remix/) | AI skill (English) | Title Remix: the English edition — remix a bundled library of proven viral title patterns into 5 ready-to-use titles |
 
 每个子目录都保留了原仓库的提交记录，用 `git log -- <目录名>` 能看到。
 
@@ -35,7 +37,7 @@
 
 ## 下载打包好的版本
 
-所有安装包都放在 [`zip/`](zip/)（附 sha256 校验值）：suiwen、yijuhua-guidang、beike、video-material-inbox、remotion-story-studio、web-gallery-grabber、prompt。Claude 网页 / 桌面版直接上传对应的 zip。随手记的 `Suiji.exe` 在 [Releases](https://github.com/Professormin/allinone/releases/latest)。Codex 代理修复的 `fix_codex_proxy.exe` 在 [Releases](https://github.com/Professormin/allinone/releases?q=codex-proxy-fix)（标签 `codex-proxy-fix-v版本`）。
+所有安装包都放在 [`zip/`](zip/)（附 sha256 校验值）：suiwen、yijuhua-guidang、beike、video-material-inbox、remotion-story-studio、web-gallery-grabber、prompt、shengchan-biaoti、title-remix。Claude 网页 / 桌面版直接上传对应的 zip。随手记的 `Suiji.exe` 在 [Releases](https://github.com/Professormin/allinone/releases/latest)。Codex 代理修复的 `fix_codex_proxy.exe` 在 [Releases](https://github.com/Professormin/allinone/releases?q=codex-proxy-fix)（标签 `codex-proxy-fix-v版本`）。
 
 视频素材匣的演示网页在 [`docs/video-material-inbox/`](docs/video-material-inbox/)，开启 GitHub Pages 后地址是 https://professormin.github.io/Allinone/video-material-inbox/ 。
 
