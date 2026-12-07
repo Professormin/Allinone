@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FILES = [
     'SKILL.md', 'README.md', 'LICENSE', 'VERSION', 'requirements.txt', 'PUBLISHING.md',
     'agents/openai.yaml', 'references/configuration.md', 'references/teaching-modes.md',
-    'references/prep-schema.md', 'scripts/build_prep.py', 'scripts/demo.py',
+    'references/prep-schema.md', 'references/teacher-qa.md', 'scripts/build_prep.py', 'scripts/demo.py',
     'scripts/install.py', 'scripts/package.py', 'tests/test_workflow.py',
 ]
 

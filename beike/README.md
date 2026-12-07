@@ -2,7 +2,7 @@
 
 面向各学科教师的 AI 备课流程：把学习目标、教材或旧课件，整理成**图解课件 + 逐页教师备课对照表**。
 
-[下载最新版](https://github.com/Professormin/allinone/raw/main/zip/beike-v0.1.0.zip) · [源码](https://github.com/Professormin/allinone/tree/main/beike) · [反馈问题](https://github.com/Professormin/allinone/issues)
+[下载最新版](https://github.com/Professormin/allinone/raw/main/zip/beike-v0.2.0.zip) · [源码](https://github.com/Professormin/allinone/tree/main/beike) · [反馈问题](https://github.com/Professormin/allinone/issues)
 
 学科、年级、课时、风格和输出目录都可配置。数学、历史、文学、自然科学和职业培训可沿用流程，具体内容由 AI 结合资料生成并核对。
 
@@ -68,3 +68,12 @@ python scripts/package.py --output ./dist
 打包使用明确文件清单，排除个人配置、生成结果、测试缓存和私有课件。公开发布方法见 [PUBLISHING.md](PUBLISHING.md)。当前版本见 [VERSION](VERSION)。
 
 MIT 许可，允许使用、修改和再分发，见 [LICENSE](LICENSE)。用户提供的教材、图片和课件保留原权利，**不随本技能获得再分发许可**。
+
+## 0.2.0：教师问答图解模式
+
+当教师需要快速知道什么是对的、应该怎么讲时，直接提供整课问题、答案、原理图、指图顺序、口语讲法、易错点和讲授边界，不逐题考教师。首次术语附中文定义、英文全名及缩写。
+
+调用示例：用 beike 把这套课件做成教师问答图解 PDF，逐页覆盖，练习直接附完整答案，每页告诉我先指哪里、怎么说。
+
+本次升级的是 AI 内容工作流；原有 build_prep.py 仍按原输入格式生成 DOCX，不宣称脚本自动研究内容或自动生成问答 PDF。
+
