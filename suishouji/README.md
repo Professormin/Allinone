@@ -14,7 +14,7 @@
 
 ## 安装（30 秒）
 
-1. 到 [Releases](https://github.com/Professormin/allinone/releases/latest) 下载 `Suiji.exe`
+1. 到 [随手记发布页](https://github.com/Professormin/Allinone/releases/tag/suishouji-v1.2.1) 下载并完整解压 Windows 免安装 ZIP
 2. 双击运行，选一个文件夹用来保存记录（例如你的 Obsidian 库里新建一个“随手记”文件夹）
 3. 看到“已就绪”提示，就装好了。以后开机会自动在后台运行
 
@@ -83,7 +83,7 @@ python suiji.py --uninstall          & rem 取消开机自启
 build.bat
 ```
 
-会自动安装 [PyInstaller](https://pyinstaller.org)，生成 `dist\Suiji.exe`。
+会自动安装 [PyInstaller](https://pyinstaller.org)，生成 `dist\Suiji\Suiji.exe`。
 
 ## 卸载
 
@@ -100,7 +100,7 @@ build.bat
 
 ## English
 
-**Suiji** is a tiny Windows quick-capture tool. Press **Ctrl+Alt+J** anywhere, type a note or paste a screenshot or copied files (or drag files in), press Enter, and it is appended with a timestamp to a monthly Markdown file in a local folder you choose. Attachments are copied to `input/YYYY-MM/` with timestamped names. No network, no account, no AI tokens, Python standard library only. Download `Suiji.exe` from Releases, run it once, pick a folder, and you are done.
+**Suiji** is a tiny Windows quick-capture tool. Press **Ctrl+Alt+J** anywhere, type a note or paste a screenshot or copied files (or drag files in), press Enter, and it is appended with a timestamp to a monthly Markdown file in a local folder you choose. Attachments are copied to `input/YYYY-MM/` with timestamped names. No network, no account, no AI tokens, Python standard library only. Download and extract the Windows ZIP from the Suiji release, then run `Suiji.exe` next to its `_internal` folder.
 
 ## License
 

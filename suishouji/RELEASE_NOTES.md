@@ -1,3 +1,11 @@
+## 随手记 Suiji v1.2.1
+
+- 快捷键后台未运行时，双击仍直接打开记录窗口，并尝试恢复快捷键。
+- 后台支持静默恢复启动参数 `--daemon-quiet`。
+- Windows 免安装包请完整解压，再双击 `Suiji.exe`，并将旁边的 `_internal` 目录与它放在一起。
+
+Double-click opens the capture window even when the hotkey listener needs to restart.
+
 ## 随手记 Suiji v1.2.0
 
 **新增**：图片视频、其他文件可以分开放。在 `config.json` 里加两行（可选）：

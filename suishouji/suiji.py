@@ -29,7 +29,7 @@ import json
 import shutil
 from datetime import datetime, timezone, timedelta
 
-VERSION = "1.2.0"
+VERSION = "1.2.1"
 APP = "Suiji"
 BJ = timezone(timedelta(hours=8))   # 时间戳用北京时间；需要本地时间可改成 None
 FROZEN = getattr(sys, "frozen", False)
@@ -619,7 +619,7 @@ def set_autostart(on=True):
         winreg.CloseKey(key)
 
 
-def daemon():
+def daemon(quiet=False):
     """后台常驻：注册全局快捷键 Ctrl+Alt+J，按下就弹出输入框"""
     import ctypes
     import subprocess
@@ -627,6 +627,7 @@ def daemon():
     from ctypes import wintypes
     try:
         k32, u32 = ctypes.windll.kernel32, ctypes.windll.user32
+        k32.CreateMutexW.restype = wintypes.HANDLE
         k32.CreateMutexW(None, False, MUTEX)
         if k32.GetLastError() == 183 or daemon_running_legacy():
             return
@@ -634,8 +635,9 @@ def daemon():
         ok = u32.RegisterHotKey(None, 1, 0x2 | 0x1 | 0x4000, 0x4A)   # Ctrl+Alt+J，不重复触发
         log("daemon.log", "注册 Ctrl+Alt+J 结果=%s 错误码=%s" % (ok, k32.GetLastError()))
         if not ok:
-            u32.MessageBoxW(None, "Ctrl+Alt+J 被别的软件占用了，随手记快捷键没注册上。\n"
-                                  "请关闭占用它的软件后重新运行 Suiji。", "随手记", 0x30)
+            if not quiet:
+                u32.MessageBoxW(None, "Ctrl+Alt+J 被别的软件占用了，随手记快捷键没注册上。\n"
+                                      "仍可双击随手记打开记录窗口。", "随手记", 0x30)
             return
         msg = wintypes.MSG()
         while u32.GetMessageW(ctypes.byref(msg), None, 0, 0) > 0:
@@ -647,8 +649,6 @@ def daemon():
 
 def first_run_setup():
     """双击运行时：确保选了文件夹、开机自启、后台在跑。返回 True 表示可以继续弹窗"""
-    from tkinter import messagebox
-    import tkinter as tk
     first = note_dir() is None
     if first and not choose_folder():
         return False
@@ -656,23 +656,14 @@ def first_run_setup():
         set_autostart(True)
     except Exception as e:
         log("daemon.log", "设置开机自启失败：%s" % e)
-    running = daemon_running()
     start_daemon()
-    if first or not running:
-        r = tk.Tk()
-        r.withdraw()
-        r.attributes("-topmost", True)
-        messagebox.showinfo("随手记", "已就绪！\n\n以后在任何窗口按 Ctrl+Alt+J 就能随手记。\n"
-                            "文字、截图、文件都能存，Enter 保存。\n\n保存位置：%s" % note_dir(), parent=r)
-        r.destroy()
-        return False
     return True
 
 
 def main():
     args = sys.argv[1:]
-    if args == ["--daemon"]:
-        daemon()
+    if args in (["--daemon"], ["--daemon-quiet"]):
+        daemon(quiet=args == ["--daemon-quiet"])
         return
     if args == ["--uninstall"]:
         set_autostart(False)
