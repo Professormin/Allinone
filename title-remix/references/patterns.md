@@ -1,8 +1,8 @@
 # Viral Title Pattern Library
 
-- Version: 2026-12-05 · v1
+- Version: 2026-12-13 · v2
 - Maintainer: Bobolution
-- Source: ~2,700 titles from 18 creators the maintainer downloaded and studied (YouTube, Bilibili, Douyin, Xiaohongshu — tutorials, AI tools, explainers, lifestyle). Top performers by views/likes were reduced to reusable skeletons. Only skeletons and reach tiers are kept; original titles are not included.
+- Source: ~5,400 titles from 31 creators the maintainer downloaded and studied (YouTube, Bilibili, Douyin, Xiaohongshu — tutorials, AI tools, explainers, lifestyle). Top performers by views/likes were reduced to reusable skeletons. Only skeletons and reach tiers are kept; original titles are not included.
 - Reach tier: S = 1M+ · A = 100K+ · B = 10K+ · C = under 10K or no public data
 - Layer: Tool = what the thing/method does · View = the creator's take or system
 - Example topic used throughout: "AI for weekly reports"
@@ -27,6 +27,20 @@
 | T14 | [A] + [B] = A [result] Machine: [quantity] in [time] | Tool | Screenshot · Douyin | Combos, batch output | AI + Spreadsheets = A Report Machine: A Month of Reports in 3 Minutes |
 | T15 | My [thing] Is Now Fully Open — [how to get it] | Tool | B · Douyin | Lead magnets, giveaways | My Weekly Report Prompts Are Now Fully Open — Link in Comments |
 | T16 | I Tested [many X] — Here Are the [N] That Actually [meet a bar] | Tool | B · Douyin | Tests, roundups | I Tested 20 AI Report Methods — Here Are the 5 You Can Actually Submit |
+| T17 | [N] Golden Rules for an Incredible [deliverable] (Template Included) | Tool | S · YouTube | Deliverables with a right answer | 3 Golden Rules for a Weekly Report Your Boss Gets Instantly (Template Included) |
+| T18 | Master the Perfect [tool] [X] Formula (in Just [N] Minutes) | Tool | S · YouTube | Prompts, formulas | Master the Perfect AI Report Prompt Formula (in Just 8 Minutes) |
+| T19 | [N] [tools] You Won't Believe Are Free | Tool | S · YouTube | Free-tool roundups | 7 AI Report Tools You Won't Believe Are Free |
+| T20 | This Is Better Than [popular tool] (With [guide]) | Tool | S · YouTube | Alternatives | This Writes Reports Better Than Your Usual AI (With Prompt Guide) |
+| T21 | Organize Your Entire [X] in Seconds ([method name]) | Tool | S · YouTube | Named methods | Sort Out Your Whole Work Week in Seconds (The 3-Part Report Method) |
+| T22 | How I [got result] — The [method name] Framework | Tool/View | S · YouTube | Personal story + method | How I Finish My Weekly Report in 10 Minutes — The 3-Part Review Framework |
+| T23 | [Last year] 🆚 [This year]! [N] Kinds of [tools] in [N] Seconds | Tool | A · Douyin | Yearly tool roundups | 2025 🆚 2026! 5 Kinds of AI Report Tools in 20 Seconds |
+| T24 | I Let These [tools] Do My [work] — [benefit]! | Tool | B · Douyin | Productivity | I Let These AIs Write My Reports — Now I Leave an Hour Early! |
+| T25 | [Deliverable] Looks Cheap? 🔥 [N] Tricks for a Premium Look | Tool | A · Douyin | Raising quality | Weekly Report Looks Weak? 🔥 3 Tricks Your Manager Will Love |
+| T26 | The [tool] Power Combo, Part [N]! | Tool | A · Douyin | Series, tool combos | The AI Weekly Report Power Combo, Part 1! |
+| T27 | Tested! Just How Good Is [tool] at [ability]?! | Tool | A · Douyin | Testing new models/features | Tested! Just How Good Is AI at Writing Weekly Reports?! |
+| T28 | I Lived a Day of "[ideal state]" — All Thanks to [tool] | Tool | B · Douyin | Experience, recommendation | I Lived a Day With "No Report Writing" — All Thanks to an AI Assistant |
+| T29 | [Old tool/old way] Is History! [new method] Does [X] Automatically | Tool | B · Douyin | New method replaces old workflow | Handwritten Reports Are History! AI Sums Up Your Week Automatically |
+| T30 | [N] [X], Ranked From Best to Worst | Tool/View | C · Douyin | Tier lists | 6 AI Report Methods, Ranked From Best to Worst |
 
 ## 2. Viewpoints & explainers
 
@@ -40,6 +54,14 @@
 | V06 | The Most One-Sided Test Yet: [A] vs [B] | View | A · Bilibili | Comparisons | The Most One-Sided Test Yet: 3 AI Report Writers Compared |
 | V07 | If You're Still [doing X], Try [counter-intuitive move] | View | B · Douyin | Contrarian advice | If You Still Write Reports by Hand, Stop for One Week |
 | V08 | What Did [subject] Get Right? | View | A · Douyin | Case analysis | What Do People Who Leave on Time Get Right About Reports? |
+| V09 | 99% of Beginners Don't Know the Basics of [field] | View | S · YouTube | Fixing beginner mistakes | 99% of People Don't Know the Basics of AI Weekly Reports |
+| V10 | [Field]'s Most Insane Week — Things Will Never Be the Same | View | A · YouTube | News recaps | AI at Work Had Its Most Insane Week — Reports Will Never Be the Same |
+| V11 | [Tool] Will Change How You [do X] — Here's Why | View | S · YouTube | Why a new tool matters | AI Will Change How You Write Reports — Here's Why |
+| V12 | Which [X] Are You? Find Your Perfect [Y] | View | A · YouTube | Self-sorting quizzes | Which Report Writer Are You? Find Your Perfect AI Workflow |
+| V13 | Why You're Always [pain point] — [N] Myths Ruining Your [X] | View | S · YouTube | Myth-busting | Why Your Reports Keep Getting Sent Back — 5 Myths Ruining Them |
+| V14 | Goodbye [old way] — Understand the Logic Behind [X] | View | A · Douyin | How it works | Goodbye Random Prompts — Understand the Logic Behind AI Reports |
+| V15 | [Honest-talk tag]: The Truth About [X] in the [era/circle] | View | A · Douyin | Conversations, reveals | Real Talk: The Truth About Weekly Reports in the AI Era |
+| V16 | You Don't Have to Use It, But You Should Know About [X] | View | B · Douyin | Hidden gems, open source | You Don't Have to Use It, But You Should Know This AI Report Method |
 
 ## 3. Lifestyle & recommendations (Xiaohongshu / Instagram-style)
 
@@ -59,3 +81,4 @@
 
 ## Changelog
 - v1 (2026-12-05): first release, 27 skeletons across tutorials/tools, viewpoints/explainers and lifestyle.
+- v2 (2026-12-13): 13 new creators studied (4 YouTube, 9 Douyin); 22 new skeletons: T17–T30, V09–V16.
