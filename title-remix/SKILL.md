@@ -1,9 +1,16 @@
 ---
 name: title-remix
-description: Use when writing a title for a video, post or article. Remixes a bundled, regularly updated library of proven viral title patterns (distilled from hundreds of high-performing videos) into 5 ready-to-use titles. Works with any AI, no software needed.
+description: Use for English titles, YouTube titles, LinkedIn hooks, bilingual adaptation or writing a title for a video, post or article. Remixes a bundled, regularly updated library of proven viral title patterns (distilled from hundreds of high-performing videos) into 5 ready-to-use titles. Works with any AI, no software needed.
 ---
 
 # Title Remix
+
+## English and bilingual work at every stage
+
+1. Separate target language, platform and media language. Write from the transcript, using approved copy in another language for facts and voice. Translate faithfully if requested. Keep approvals separate by language. Never imply English audio or subtitles without verification.
+2. Read local.md or the supplied export. Run python english_sources.py "directory" on a folder of Markdown YouTube author records. It deduplicates video IDs and screens Latin-script candidates. Manually verify language, full wording and creator. Prioritize topical English originals, then adjacent structures. Distinguish views from relative lift and date snapshots when available. Disclose template or cross-language borrowing.
+3. Follow the stage rules below. For fresh remixes combine distinct functions from independent sources, e.g. topic-first framing and a time promise. Use idiomatic English, precise terms and grounded benefits. Check distinctions against the transcript. For runtime claims use the release file duration rounded up to whole minutes for “in N minutes”. “Under” requires strictly less. Never import reference runtimes or turn runtime into time saved.
+4. For YouTube lead with a topic, decision or outcome. For LinkedIn open with a workplace situation or observation. Separate thumbnail text when requested. Map transformed parts to sources, adding Chinese glosses for bilingual review. See example.en.json for synthetic data.
 
 ## Determine the stage first (takes precedence)
 

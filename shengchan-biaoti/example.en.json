@@ -1,0 +1,101 @@
+{
+  "sources": {
+    "0": "Cloud Storage Explained",
+    "1": "Bake in 10 Minutes",
+    "2": "When to Rent",
+    "3": "When to Replace Your Phone",
+    "4": "One Mistake",
+    "5": "Can Cost You a Fortune",
+    "6": "Before You Buy",
+    "7": "Check These Two Settings",
+    "8": "Do You Need a Tablet",
+    "9": "Or Just a Notebook"
+  },
+  "titles": [
+    {
+      "title": "Backups Explained in 5 Minutes",
+      "parts": [
+        [
+          "0",
+          "hook",
+          "Cloud Storage Explained",
+          "Backups Explained"
+        ],
+        [
+          "1",
+          "promise",
+          "Bake in 10 Minutes",
+          "in 5 Minutes"
+        ]
+      ]
+    },
+    {
+      "title": "When to Back Up and When to Sync",
+      "parts": [
+        [
+          "2",
+          "hook",
+          "When to Rent",
+          "When to Back Up"
+        ],
+        [
+          "3",
+          "promise",
+          "When to Replace Your Phone",
+          "When to Sync"
+        ]
+      ]
+    },
+    {
+      "title": "One Sync Mistake Can Cost You Your Photos",
+      "parts": [
+        [
+          "4",
+          "hook",
+          "One Mistake",
+          "One Sync Mistake"
+        ],
+        [
+          "5",
+          "promise",
+          "Can Cost You a Fortune",
+          "Can Cost You Your Photos"
+        ]
+      ]
+    },
+    {
+      "title": "Before You Delete a Photo, Check Your Backup",
+      "parts": [
+        [
+          "6",
+          "hook",
+          "Before You Buy",
+          "Before You Delete a Photo"
+        ],
+        [
+          "7",
+          "promise",
+          "Check These Two Settings",
+          "Check Your Backup"
+        ]
+      ]
+    },
+    {
+      "title": "Do You Need Cloud Storage or Just a Spare Drive?",
+      "parts": [
+        [
+          "8",
+          "hook",
+          "Do You Need a Tablet",
+          "Do You Need Cloud Storage"
+        ],
+        [
+          "9",
+          "promise",
+          "Or Just a Notebook",
+          "or Just a Spare Drive"
+        ]
+      ]
+    }
+  ]
+}
