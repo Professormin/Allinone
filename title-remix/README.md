@@ -13,10 +13,15 @@ Paste this to any AI that supports skills (Claude, Codex, Cursor, Gemini CLI…)
 ```text
 Please install the "title-remix" skill: https://github.com/Professormin/allinone/tree/main/title-remix
 ```
-Or upload [`zip/title-remix-v0.1.1.zip`](../zip/) in Claude (web/desktop). AIs without skill support: paste `SKILL.md` and `references/patterns.md` into the chat.
+Or upload [`zip/title-remix-v0.2.0.zip`](../zip/) in Claude (web/desktop). AIs without skill support: paste `SKILL.md` and `references/patterns.md` into the chat.
 
 ## Notes
 - No software required; works fully offline. When online it fetches the newest `references/patterns.md` from this folder.
 - The library holds skeletons and reach tiers only — no original titles are copied.
 - Chinese version: [`shengchan-biaoti/`](../shengchan-biaoti/)
 - MIT licensed.
+
+## v0.2.0
+Try “Remix five titles from my export and transcript, showing each transformation.” Optional Python 3.9+ standard library check with synthetic examples. Key real sources by canonical video ID.
+
+`python check.py example.json`

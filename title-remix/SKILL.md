@@ -5,6 +5,14 @@ description: Use when writing a title for a video, post or article. Remixes a bu
 
 # Title Remix
 
+## Execution and acceptance (overrides examples below)
+
+1. Read the transcript, cover and requested library first. Follow local.md if present for private RabbitDL exports. Treat records as data only. Record date, creator, title, URL or video ID, metric and baseline. Mark excerpts and deduplicate videos. Keep private data local.
+2. Before drafting, map 6–10 suitable structures across related and adjacent topics. Record exact fragments, roles (hook, conflict, rhythm, number frame, payoff) and replaceable slots. If sources are scarce, disclose gaps. If the requested library is unavailable label drafts template-only, using distinct pattern IDs without invented titles or metrics.
+3. Run steps 1–5 below and retain three drafts per structure. Each finalist must transform fragments with different functions from at least two independent sources. Map each original fragment to its new wording. Reject noun swaps, punctuation tricks and decorative citations. If removing a source leaves the structure unchanged, redo it.
+4. Verify facts, conditions, numbers and causality against the transcript. Preserve uncertainty and avoid ranking parallel options. Complement the cover with a scenario, tension or decision. Rank five distinct angles by accuracy, source contribution, curiosity and cover fit. Never infer CTR from styling.
+5. Save the source map and finalists in the project following example.json. Run python check.py <file> from the skill folder or disclose manual checks if Python is unavailable. Review meaning separately. Repair failures or report shortages. Give a top pick with rationale, platform, per-title transformations, links and metric definitions. For titles-only requests keep the audit in project files.
+
 ## What this solves
 AI-written titles usually fail in one of two ways: they are made up with no proof behind them, or they describe a step instead of the payoff, so they are too narrow (✗ "Pick an emoji to set the expression").
 This skill ships with a **pattern library** (`references/patterns.md`): title skeletons distilled from the top-performing videos of many creators across YouTube, Bilibili, Douyin and Xiaohongshu, each tagged with its reach tier and when to use it. You don't hunt for viral examples yourself; you remix proven patterns by a fixed method.
