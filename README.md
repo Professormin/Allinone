@@ -11,7 +11,7 @@
 | 目录 | 是什么 | 一句话说明 |
 | --- | --- | --- |
 | [`emoji-sticker-studio/`](emoji-sticker-studio/) | 在线创作工具与 AI Skill | 浏览 218 张兔子表情，按编号生成绘图指令，保存带参考图的 Markdown 记录 |
-| [`suishouji/`](suishouji/) | Windows 小工具 | 随手记：按 Ctrl+Alt+J，在任何软件里把一句话、截图、文件扔进本地文件夹，自动带时间戳 |
+| [`suishouji/`](suishouji/) | Windows 小工具 | 随手存（原名随手记）：按 Ctrl+Alt+J，在任何软件里把一句话、截图、文件扔进本地文件夹，自动带时间戳 |
 | [`suiwen/`](suiwen/) | AI 技能 | 随手问：一次性问题都在一个置顶对话里问，默认每题独立；说「存档」写成知识卡片存进本地 |
 | [`yijuhua-guidang/`](yijuhua-guidang/) | AI 技能 | 一句话归档：发一句话就存进本地笔记库，不复述不追问，只回文件路径 |
 | [`geek-empire/`](geek-empire/) | AI 技能 | 极客帝国：把 AI 对话整理成结构化知识卡片，自动编号、分类、脱敏、建索引；附视频脚本创作技能组 |

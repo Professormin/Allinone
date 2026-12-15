@@ -5,7 +5,7 @@ from pathlib import Path
 from PIL import Image
 
 D = Path(__file__).resolve().parent
-out = ['# -*- coding: utf-8 -*-', '"""随手记的兔子表情（小 PNG，base64 内嵌，打包成单个 exe 也带着）。', '由 assets/*.png 生成：改图后重跑 make_rabbit_art.py。"""', 'ART = {']
+out = ['# -*- coding: utf-8 -*-', '"""随手存的兔子表情（小 PNG，base64 内嵌，打包成单个 exe 也带着）。', '由 assets/*.png 生成：改图后重跑 make_rabbit_art.py。"""', 'ART = {']
 for f in sorted((D / 'assets').glob('*.png')):
     name = f.stem.split('_', 1)[1]
     for tag, hgt in (('', 72), ('_s', 46)):

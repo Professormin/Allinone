@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Suiji 随手记 —— Windows 全局快捷键快速收集工具（Quick Capture）
+Suiji 随手存 —— Windows 全局快捷键快速收集工具（Quick Capture）
 https://github.com/Professormin/allinone    MIT License
 
 按 Ctrl+Alt+J，在任何软件里把一句话、截图、文件扔进本地文件夹，自动带时间戳。
@@ -29,7 +29,7 @@ import json
 import shutil
 from datetime import datetime, timezone, timedelta
 
-VERSION = "1.2.1"
+VERSION = "1.3.0"
 APP = "Suiji"
 BJ = timezone(timedelta(hours=8))   # 时间戳用北京时间；需要本地时间可改成 None
 FROZEN = getattr(sys, "frozen", False)
@@ -78,9 +78,9 @@ def choose_folder(parent=None, intro=True):
         parent.withdraw()
         parent.attributes("-topmost", True)
     if intro:
-        messagebox.showinfo("随手记", "请选择一个文件夹，用来保存你随手记下的文字、截图和文件。\n\n"
+        messagebox.showinfo("随手存", "请选择一个文件夹，用来保存你随手存下的文字、截图和文件。\n\n"
                             "建议放在 Obsidian 库或经常备份的位置。", parent=parent)
-    d = filedialog.askdirectory(parent=parent, title="随手记：选择保存文件夹",
+    d = filedialog.askdirectory(parent=parent, title="随手存：选择保存文件夹",
                                 initialdir=note_dir() or os.path.expanduser("~"))
     if own:
         parent.destroy()
@@ -365,7 +365,7 @@ def popup():
     import tkinter as tk
     import tempfile
     root = tk.Tk()
-    root.title("随手记")
+    root.title("随手存")
     root.attributes("-topmost", True)
     root.configure(bg=UI["bg"])
     w, h = 640, 330
@@ -384,7 +384,7 @@ def popup():
         face.pack(side="left", padx=(0, 10))
     tt = tk.Frame(head, bg=UI["bg"])
     tt.pack(side="left", fill="x", expand=True)
-    tk.Label(tt, text="随手记", font=(UI["font"], 17, "bold"), fg=UI["text"], bg=UI["bg"]).pack(anchor="w")
+    tk.Label(tt, text="随手存", font=(UI["font"], 17, "bold"), fg=UI["text"], bg=UI["bg"]).pack(anchor="w")
     tk.Label(tt, text="想到就存 · Enter 保存 · Shift+Enter 换行 · Esc 取消 · Ctrl+V 粘截图/文件 · 文件可直接拖进来",
              font=(UI["font"], 9), fg=UI["muted"], bg=UI["bg"]).pack(anchor="w", pady=(2, 0))
     bar = tk.Frame(root, bg=UI["bg"])
@@ -483,7 +483,7 @@ def popup():
         except Exception as e:
             root.destroy()
             from tkinter import messagebox
-            messagebox.showerror("随手记", "没存上：%s\n\n原文：\n%s" % (e, text))
+            messagebox.showerror("随手存", "没存上：%s\n\n原文：\n%s" % (e, text))
             return "break"
         root.destroy()
         if path:
@@ -636,8 +636,8 @@ def daemon(quiet=False):
         log("daemon.log", "注册 Ctrl+Alt+J 结果=%s 错误码=%s" % (ok, k32.GetLastError()))
         if not ok:
             if not quiet:
-                u32.MessageBoxW(None, "Ctrl+Alt+J 被别的软件占用了，随手记快捷键没注册上。\n"
-                                      "仍可双击随手记打开记录窗口。", "随手记", 0x30)
+                u32.MessageBoxW(None, "Ctrl+Alt+J 被别的软件占用了，随手存快捷键没注册上。\n"
+                                      "仍可双击随手存打开记录窗口。", "随手存", 0x30)
             return
         msg = wintypes.MSG()
         while u32.GetMessageW(ctypes.byref(msg), None, 0, 0) > 0:
