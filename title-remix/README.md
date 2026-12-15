@@ -1,5 +1,7 @@
 # Title Remix — write titles from proven viral patterns
 
+v0.2.1 supports long titles, editing, selection and approval. Five-title checks apply to fresh remixes only.
+
 Titles that are pure guesswork? Titles that describe a click instead of the payoff? **Title Remix** ships with a **pattern library** distilled from the top-performing videos of many creators across YouTube, Bilibili, Douyin and Xiaohongshu, tagged by reach tier and use case — and updated as more creators are studied.
 
 Ask your AI "write a title for this video" and it will:
@@ -13,7 +15,7 @@ Paste this to any AI that supports skills (Claude, Codex, Cursor, Gemini CLI…)
 ```text
 Please install the "title-remix" skill: https://github.com/Professormin/allinone/tree/main/title-remix
 ```
-Or upload [`zip/title-remix-v0.2.0.zip`](../zip/) in Claude (web/desktop). AIs without skill support: paste `SKILL.md` and `references/patterns.md` into the chat.
+Or upload [`zip/title-remix-v0.2.1.zip`](../zip/) in Claude (web/desktop). AIs without skill support: paste `SKILL.md` and `references/patterns.md` into the chat.
 
 ## Notes
 - No software required; works fully offline. When online it fetches the newest `references/patterns.md` from this folder.

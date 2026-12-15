@@ -1,5 +1,7 @@
 # 生产标题 shengchan-biaoti：用爆款句式模板库起标题
 
+v0.2.1 支持长标题、用户原句润色、单选和定稿。五条校验仅用于新一轮重组。
+
 起标题总是自由发挥、没有依据？或者写成操作说明，开口太小？这个技能自带一份**爆款句式模板库**：从大量爆款账号的标题里蒸馏出可复用的句式骨架，标注了数据量级和适用场景，并持续更新。
 
 装上后说「给这期起标题」，AI 会：
@@ -12,7 +14,7 @@
 ```text
 请帮我安装「生产标题」技能：https://github.com/Professormin/allinone/tree/main/shengchan-biaoti
 ```
-或在 Claude 网页 / 桌面版上传 [`zip/shengchan-biaoti-v0.2.0.zip`](../zip/)。
+或在 Claude 网页 / 桌面版上传 [`zip/shengchan-biaoti-v0.2.1.zip`](../zip/)。
 
 ## 说明
 - 不需要任何软件，任何 AI 都能跑；不支持技能的 AI 把 `SKILL.md` 和 `references/patterns.md` 贴进对话即可。
