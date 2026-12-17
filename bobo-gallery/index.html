@@ -1,0 +1,27 @@
+<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Bobolution · 灵感素材库</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:0 5vw 60px;max-width:1580px;background:#faf9f3;color:#193b30;font:15px system-ui}header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;padding:25px 0}strong{font:bold 25px Georgia}section{background:#153e31 center right/auto 100% no-repeat;border-radius:26px;padding:4%;color:white}h1{font-size:clamp(32px,4vw,66px);letter-spacing:-2px;margin:16px 0}input{border:0;border-radius:30px;padding:17px;width:min(410px,100%);font-size:16px}nav{margin:24px 0 12px}button,a,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #d6dbd1;border-radius:30px;background:transparent;padding:8px 16px;text-decoration:none}.on,a,button:hover{background:#183d30;color:white}select{margin-left:auto}main{columns:3 290px;column-gap:20px}article{break-inside:avoid;margin-bottom:24px}img,video,audio{width:100%;border-radius:17px;display:block;cursor:pointer}img:hover{filter:brightness(.94)}footer{justify-content:space-between;padding:10px 2px}small{color:#687869}dialog{width:min(900px,95vw);border:none;border-radius:20px}dialog img{max-height:75vh;object-fit:contain}dialog::backdrop{background:#10251ddb}#tags button{font-size:13px;padding:5px 12px}#tags{margin-top:0}a{font-size:13px} @media(max-width:600px){section{padding:26px 16px}header span{font-size:12px}button,select{padding:7px 10px}}
+</style>
+<header><strong>✳ Bobolution</strong><span>香博博　/　AI 素材库</span></header>
+<section id="hero"><b style="color:#e1ff87">✦　CREATIVE LIBRARY</b><h1>给灵感，找个画面。</h1><input id="query" placeholder="⌕　搜索素材、风格或主题" type=search></section>
+<nav id="types"></nav><nav id="tags"></nav><p id="count"></p><main id="grid"></main><dialog id="zoom" onclick="this.close()"></dialog>
+<script src="samples.js"></script><script src="catalog.js"></script><script>
+let items=[...(window.catalog||[]),...(window.samples||[])],type='全部',tag='不限风格',shape='全部尺寸'
+function el(p,n,t=''){let e=document.createElement(n);e.textContent=t;p.append(e);return e}
+function bar(p,list,v,set){p.replaceChildren();for(let s of list){let b=el(p,'button',s);b.className=v===s?'on':'';b.onclick=()=>{set(s);draw()}}}
+function draw(){
+bar(types,['全部','图片','视频','音频'],type,x=>{type=x;tag='不限风格';shape='全部尺寸'})
+let pool=items.filter(i=>type==='全部'||type===i.kind)
+bar(tags,['不限风格',...new Set(pool.flatMap(i=>i.tags))],tag,x=>tag=x)
+let sel=el(types,'select');for(let s of ['全部尺寸','横版','竖版','方形'])el(sel,'option',s);sel.value=shape;sel.onchange=()=>{shape=sel.value;draw()}
+grid.replaceChildren()
+for(let i of pool){
+if(tag!=='不限风格'&&!i.tags.includes(tag)||shape!=='全部尺寸'&&shape!==i.shape||!query.value.trim().toLowerCase().split(/\s+/).every(w=>[i.name,...i.tags,i.kind].join(' ').toLowerCase().includes(w)))continue
+let a=el(grid,'article'),m=el(a,i.kind==='图片'?'img':i.kind==='视频'?'video':'audio');m.controls=true;m.preload='metadata';m.loading='lazy';m.src=i.thumb||i.url;m.alt=i.name
+if(i.kind==='图片')m.onclick=()=>{zoom.replaceChildren();el(zoom,'img').src=i.url;el(zoom,'p',i.name+'　'+i.size+'　点击关闭');zoom.showModal()}
+let f=el(a,'footer'),d=el(f,'div');el(d,'b',i.name);el(d,'div');el(d,'small',i.tags.join(' · ')+'　'+i.size);let l=el(f,'a','下载 ↓');l.href=i.url;l.download=i.name+'.'+i.ext
+}
+count.textContent=grid.children.length?'共 '+grid.children.length+' 件素材':'暂无匹配素材，试试其他分类'
+}
+query.oninput=draw;if(items.length)hero.style.backgroundImage='linear-gradient(90deg,#143c30 24%,transparent 105%),url("'+(window.samples?.[0]?.url||'')+'")';draw()
+</script></html>
