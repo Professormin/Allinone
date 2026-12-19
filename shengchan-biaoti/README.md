@@ -14,7 +14,7 @@ v0.2.1 支持长标题、用户原句润色、单选和定稿。五条校验仅�
 ```text
 请帮我安装「生产标题」技能：https://github.com/Professormin/allinone/tree/main/shengchan-biaoti
 ```
-或在 Claude 网页 / 桌面版上传 [`zip/shengchan-biaoti-v0.3.0.zip`](../zip/)。
+或在 Claude 网页 / 桌面版上传 [`zip/shengchan-biaoti-v0.3.1.zip`](../zip/)。
 
 ## 说明
 - 不需要任何软件，任何 AI 都能跑；不支持技能的 AI 把 `SKILL.md` 和 `references/patterns.md` 贴进对话即可。
@@ -32,3 +32,6 @@ v0.2.1 支持长标题、用户原句润色、单选和定稿。五条校验仅�
 
     python english_sources.py "folder"
     python check.py example.en.json
+
+## v0.3.1
+模板库更新到 v3：新增 28 个对标账号，新增 36 个句式（T31–T44、V17–V38）。

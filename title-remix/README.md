@@ -15,7 +15,7 @@ Paste this to any AI that supports skills (Claude, Codex, Cursor, Gemini CLI…)
 ```text
 Please install the "title-remix" skill: https://github.com/Professormin/allinone/tree/main/title-remix
 ```
-Or upload [`zip/title-remix-v0.3.0.zip`](../zip/) in Claude (web/desktop). AIs without skill support: paste `SKILL.md` and `references/patterns.md` into the chat.
+Or upload [`zip/title-remix-v0.3.1.zip`](../zip/) in Claude (web/desktop). AIs without skill support: paste `SKILL.md` and `references/patterns.md` into the chat.
 
 ## Notes
 - No software required; works fully offline. When online it fetches the newest `references/patterns.md` from this folder.
@@ -33,3 +33,6 @@ Try “Write English YouTube titles from my transcript and English references. P
 
     python english_sources.py "folder"
     python check.py example.en.json
+
+## v0.3.1
+Pattern library v3: 28 more creators studied, 36 new skeletons (T31–T44, V17–V38).
