@@ -1,6 +1,8 @@
 # 随手存 Suiji
 
-![随手存演示：Ctrl+Alt+J 唤出窗口，Ctrl+V 粘贴截图，回车保存图片和 Markdown 笔记](assets/suiji.gif)
+![按 Ctrl+Alt+J，拖入文件，确认附件名后点击保存](assets/suiji.gif)
+
+按 **Ctrl+Alt+J** 打开随手存，把文件拖进白色输入框。看到下方出现文件名后，点 **保存** 或按 **Enter**。原文件留在原处。
 
 > 原名「随手记」，v1.3.0 起改名「随手存」。
 
