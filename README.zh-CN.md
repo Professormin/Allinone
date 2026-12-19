@@ -2,6 +2,8 @@
 
 [English](README.md) · 中文
 
+[![随手存演示：Ctrl+Alt+J 唤出窗口，Ctrl+V 粘贴截图，回车保存图片和 Markdown 笔记](suishouji/assets/suiji.gif)](suishouji/)
+
 **Iris 的公开 AI 技能与效率工具合集。每个子目录有独立的使用说明和入口。**
 
 [在线体验兔子表情灵感库](https://professormin.github.io/Allinone/emoji-sticker-studio/) · [在线体验视频素材匣](https://professormin.github.io/Allinone/video-material-inbox/) · [查看所有下载](zip/)

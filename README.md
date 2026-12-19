@@ -2,6 +2,8 @@
 
 English · [中文](README.zh-CN.md)
 
+[![Suiji on Windows — Ctrl+Alt+J to open, Ctrl+V to paste a screenshot, Enter to save it with a Markdown note](suishouji/assets/suiji.gif)](suishouji/)
+
 **Free AI skills and small Windows tools by Iris, for video creators, teachers and anyone who keeps notes with AI.** Each folder is one tool with its own guide.
 
 [Try the rabbit sticker library](https://professormin.github.io/Allinone/emoji-sticker-studio/) · [Try the video material inbox](https://professormin.github.io/Allinone/video-material-inbox/) · [All downloads](zip/)
