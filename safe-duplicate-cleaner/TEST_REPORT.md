@@ -6,7 +6,7 @@
 
 ## 交付文件
 
-- `两级重复文件安全清理.py`：完整程序，Python 3.10+，仅标准库。
+- `safe_duplicate_cleaner.py`：完整程序，Python 3.10+，仅标准库。
 - `test_safe_cleanup.py`：可重复运行的模拟测试，使用随机编号新建现场，不清除旧现场。
 - 最终原始测试结果：`模拟测试目录/d53255b0d22047e7a3bdec8d05c65c11/测试结果.txt`。
 - 同目录中保留各用例的 data、reports、隔离文件及中断日志，可逐项核对。
@@ -69,7 +69,7 @@
 先预览（下列路径是示例，本次未对真实资料执行）：
 
 ```powershell
-python .\两级重复文件安全清理.py "D:\待检查目录" --output "D:\清理报告"
+python .\safe_duplicate_cleaner.py "D:\待检查目录" --output "D:\清理报告"
 ```
 
 程序支持显式 --apply 隔离；本次只在模拟用例中使用。测试复现：
@@ -81,7 +81,7 @@ python .\test_safe_cleanup.py
 中断核查：
 
 ```powershell
-python .\两级重复文件安全清理.py --audit "D:\清理报告\清理日志_运行编号.jsonl"
+python .\safe_duplicate_cleaner.py --audit "D:\清理报告\清理日志_运行编号.jsonl"
 ```
 
 运行锁内「日志路径.txt」指出该次日志。audit 是存在性核查，不代表已经校验隔离内容或完成恢复。对 pending 而无 done 的项目，根据源/目标位置逐项核查；若需恢复，人工验证内容及原路径未被占用后处理。程序不自动覆盖恢复，也不自动删除运行锁。确认所有未完成项后再人工解除锁并重新预览。

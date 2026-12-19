@@ -69,7 +69,7 @@
 - Supports **Windows / macOS / Linux**.
 
 ### 1. Dual-Click Mode (Easiest)
-1. Copy `两级重复文件安全清理.py` into the directory you want to clean.
+1. Copy `safe_duplicate_cleaner.py` into the directory you want to clean.
 2. Double-click to run. It defaults to preview mode, scans file size candidates, calculates SHA-256, and outputs a UTF-8 BOM CSV report (openable in Excel) under `_重复文件报告`.
 3. Review the report. If satisfied, change `MOVE_DUPLICATES = False` to `True` at the top of the script and run again to perform quarantine.
 
@@ -77,10 +77,10 @@
 
 ```powershell
 # Preview Mode (Default, Safe & Non-destructive)
-python "两级重复文件安全清理.py" "D:\MyData" --output "D:\Reports"
+python "safe_duplicate_cleaner.py" "D:\MyData" --output "D:\Reports"
 
 # Quarantine Mode (Explicitly Enabled)
-python "两级重复文件安全清理.py" "D:\MyData" --output "D:\Reports" --apply
+python "safe_duplicate_cleaner.py" "D:\MyData" --output "D:\Reports" --apply
 ```
 
 ### 3. Graphical Interface (GUI) & Visual Web Viewer
@@ -150,7 +150,7 @@ Tested against **32 comprehensive test cases** covering folder integrity, nested
 python test_safe_cleanup.py
 ```
 
-See [测试报告.md](测试报告.md) for full details.
+See [TEST_REPORT.md](TEST_REPORT.md) for full details.
 
 ---
 

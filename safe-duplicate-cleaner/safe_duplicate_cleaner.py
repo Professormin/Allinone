@@ -3,7 +3,7 @@
 支持 SQLite 索引缓存哈希、断点续扫、完整文件夹分批安全隔离与实时容量统计。
 极度保守：选项 A（优先完整文件夹隔离，绝不拆散工程，零散文件最后处理）。
 
-python 两级重复文件安全清理.py 路径 --output 报告目录
+python safe_duplicate_cleaner.py 路径 --output 报告目录
 双击默认预览脚本所在文件夹，结束后按回车退出。
 显式添加 --apply 才隔离；双击模式也可将 MOVE_DUPLICATES 改为 True。
 """

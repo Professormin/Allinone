@@ -9,7 +9,7 @@ from pathlib import Path
 
 # 导入核心清理逻辑
 import importlib.util
-spec = importlib.util.spec_from_file_location("cleaner", Path(__file__).parent / "两级重复文件安全清理.py")
+spec = importlib.util.spec_from_file_location("cleaner", Path(__file__).parent / "safe_duplicate_cleaner.py")
 cleaner = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cleaner)
 
