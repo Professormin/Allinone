@@ -12,7 +12,7 @@ English · [中文](README.zh-CN.md)
 </tr>
 </table>
 
-[Try the rabbit sticker library](https://professormin.github.io/Allinone/emoji-sticker-studio/) · [Try the video material inbox](https://professormin.github.io/Allinone/video-material-inbox/) · [All downloads](zip/)
+[Product photo prompt gallery](https://professormin.github.io/Allinone/product-photo-studio/) · [Try the rabbit sticker library](https://professormin.github.io/Allinone/emoji-sticker-studio/) · [Try the video material inbox](https://professormin.github.io/Allinone/video-material-inbox/) · [All downloads](zip/)
 
 The skills use the common Agent Skills format (`SKILL.md` plus scripts), so Claude, Codex, Cursor, Gemini CLI and similar tools can install them. For an AI without skill support, such as ChatGPT, paste the body of `SKILL.md` into its custom instructions. Scripts use the Python standard library only.
 

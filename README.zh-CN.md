@@ -12,7 +12,7 @@
 </tr>
 </table>
 
-[在线体验兔子表情灵感库](https://professormin.github.io/Allinone/emoji-sticker-studio/) · [在线体验视频素材匣](https://professormin.github.io/Allinone/video-material-inbox/) · [查看所有下载](zip/)
+[商品摄影灵感库](https://professormin.github.io/Allinone/product-photo-studio/) · [在线体验兔子表情灵感库](https://professormin.github.io/Allinone/emoji-sticker-studio/) · [在线体验视频素材匣](https://professormin.github.io/Allinone/video-material-inbox/) · [查看所有下载](zip/)
 
 技能都按通用的 Agent Skills 格式写（`SKILL.md` + 脚本），Claude、Codex、Cursor、Gemini CLI 等都能装；不支持技能的 AI（ChatGPT、豆包等）把 `SKILL.md` 正文贴进自定义指令也能用。脚本只用 Python 标准库。
 
